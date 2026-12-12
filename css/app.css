@@ -5,7 +5,6 @@
   --link:light-dark(#00664f,#8fd8bd);--btn:light-dark(#1d6b55,#1d7a63);--lime:#e6f5c8;--lime-ink:#00463c;--coral:#ff6f59;
   --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);
   --mark:light-dark(#fff1a8,#5a4d00);
-  --frame-w:768px;--frame-h:922px;
   --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   --title:"Inter Tight","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -14,12 +13,10 @@ html,body{height:100%}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow:hidden}
 
-/* 앱 화면 틀: 휴대폰에서는 화면 전체, PC에서는 갤럭시 Z 폴드5 펼친 화면(1812×2176) 비율의 틀을
-   화면 높이에 맞게 확대·축소해서 휴대폰과 똑같은 배치로 보여 줍니다. */
+/* 앱 화면: 휴대폰은 갤럭시 Z 폴드5 펼친 화면(1812×2176, 웹 기준 768×922)에 맞춘 한 줄 배치 + 아래 탭,
+   PC(가로 1100px 이상)는 창 전체 폭을 쓰는 대시보드: 위쪽 탭 + 왼쪽 보험사 목록 + 넓은 카드 격자. */
 #app{position:relative;width:100vw;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);container:app/inline-size}
 #scroller{flex:1 1 auto;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;scroll-padding-top:12px}
-html.pc body{background:light-dark(#dfe7e3,#050a09);display:grid;place-items:center}
-html.pc #app{width:var(--frame-w);height:var(--frame-h);zoom:var(--z,1);border-radius:26px;box-shadow:0 0 0 1px light-dark(#c3d0ca,#22332e),0 24px 70px rgba(0,40,30,.22)}
 
 .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 @container app (max-width:520px){.wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}}
@@ -38,6 +35,7 @@ header.band{background:var(--hd);color:var(--hd-ink);padding:calc(14px + env(saf
 .brand svg{width:36px;height:36px;flex:none}
 .brand h1{font:700 27px/1.05 var(--title);margin:0;letter-spacing:-.01em;white-space:nowrap}
 .hact{display:flex;gap:6px;align-items:center}
+.tabs{display:none}
 button.mini{min-height:30px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);white-space:nowrap}
 button.mini:hover{background:rgba(255,255,255,.26)}
 .sync{margin:6px 0 0;font-size:13px;color:var(--hd-soft)}
@@ -190,9 +188,8 @@ nav.bottom a[aria-current=page]::before{content:"";position:absolute;top:0;left:
 
 /* dialog */
 dialog{border:0;padding:0;border-radius:18px;width:min(740px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);container-type:inline-size}
-html.pc dialog{zoom:var(--z,1);width:min(720px,calc(var(--frame-w) - 32px));max-height:calc(var(--frame-h) - 40px)}
 dialog::backdrop{background:rgba(0,20,16,.55)}
-@media(max-width:600px){html:not(.pc) dialog{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}}
+@media(max-width:600px){dialog{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}}
 .dh{position:sticky;top:0;background:var(--hd);color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;z-index:2}
 .dh h2{font:700 23px/1.2 var(--title);margin:4px 0 0}
 .dh .co{font-size:14px;color:var(--hd-soft)}
@@ -234,3 +231,44 @@ textarea.json{width:100%;min-height:200px;font:13px/1.4 ui-monospace,Consolas,mo
 .terms-tip{font-size:13px;color:var(--muted);background:var(--soft);border-radius:10px;padding:8px 10px;margin:10px 0 0}
 .acts a.terms-go{background:var(--btn);color:#fff;border-color:var(--btn)}
 .acts.top{margin-top:14px}
+
+/* ---------- PC: 넓은 화면 대시보드 ---------- */
+@media (min-width:1100px){
+  .wrap{max-width:1480px;margin-inline:auto;padding-left:32px;padding-right:32px}
+  header.band{padding:18px 0 20px}
+  .brand{flex-wrap:nowrap}
+  .brand svg{width:40px;height:40px}
+  .brand h1{font-size:30px}
+  .tabs{display:flex;gap:4px;margin-left:auto}
+  .tabs a{position:relative;color:var(--hd-soft);text-decoration:none;padding:0 18px;border-radius:999px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px}
+  .tabs a:hover{background:rgba(255,255,255,.12);color:#fff}
+  .tabs a[aria-current=page]{background:var(--lime);color:var(--lime-ink)}
+  .tabs .nb{position:static;background:#fff;color:var(--btn)}
+  .tabs a[aria-current=page] .nb{background:var(--btn);color:#fff}
+  .kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:16px}
+  .kpi b{font-size:36px}
+  nav.bottom{display:none}
+  #toast{bottom:28px}
+  main{display:grid;grid-template-columns:264px minmax(0,1fr);column-gap:28px;align-items:start;padding-top:18px;padding-bottom:40px}
+  main>.sample-note,main>#banner{grid-column:1/-1}
+  main>#coPick{grid-column:1;grid-row:3;position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;margin:0;scrollbar-width:thin}
+  main>.view{grid-column:2;grid-row:3}
+  .cp-head{min-height:0;padding:14px 16px 4px;flex-wrap:wrap;gap:2px 8px}
+  .cp-head .lb{width:100%}
+  .cp-head .sel{white-space:normal;font-size:15px}
+  .cp-body{border-top:0;padding:0 12px 14px}
+  .cp-acts{margin-top:8px}
+  .cp-acts button{min-height:32px;font-size:13px;padding:0 10px}
+  .cp-grid{grid-template-columns:1fr;gap:4px}
+  .cp-grid button{min-height:36px;font-size:14px;border-color:transparent;background:transparent}
+  .cp-grid button:hover{background:var(--soft)}
+  .cp-grid button[data-cot=common]{grid-column:auto}
+  .tools{position:sticky;top:0;z-index:5;padding-top:0}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  table.cmp col.k{width:150px}
+  table.cmp{font-size:14.5px}
+  .chart .rows{grid-template-columns:repeat(3,minmax(0,1fr))}
+  dialog{width:min(940px,calc(100vw - 64px))}
+  .dh h2{font-size:26px}
+}

@@ -22,15 +22,8 @@ function loadUI() {
   return u;
 }
 
-/* ---------- 화면 틀: PC는 갤럭시 Z 폴드5 펼친 화면 비율 그대로 확대·축소 ---------- */
-const FRAME = { w: 768, h: 922 };   // 1812×2176 px 화면의 웹 기준 크기
-function fitFrame() {
-  const pc = !IS_APP && matchMedia('(hover:hover) and (pointer:fine)').matches && innerWidth >= 640;
-  const root = document.documentElement;
-  root.classList.toggle('pc', pc);
-  if (pc) root.style.setProperty('--z', Math.max(0.4, Math.min((innerHeight - 24) / FRAME.h, (innerWidth - 24) / FRAME.w)).toFixed(4));
-}
-fitFrame(); addEventListener('resize', fitFrame);
+/* ---------- 화면 배치: 휴대폰(갤럭시 Z 폴드5 펼친 화면 기준) / PC(넓은 화면) ---------- */
+const WIDE = matchMedia('(min-width: 1100px)');   // PC: 왼쪽 보험사 목록 + 위쪽 탭
 
 const S = {
   companies: [], cmap: {}, rank: {}, sorted: [], meta: {},
@@ -147,15 +140,16 @@ function renderCoPick() {
   const unit = S.tab === 'cases' ? '건' : '개';
   const counts = {}; list.forEach(x => counts[x.company] = (counts[x.company] || 0) + 1);
   const cos = S.ui.cos.filter(id => S.cmap[id]);
-  const names = cos.map(coName);
+  const names = cos.map(coName), wide = WIDE.matches, open = wide || S.cpOpen;
   const summary = !cos.length ? `전체 보험사 (${S.companies.filter(c => c.id !== 'common').length}개사)` : names.length <= 3 ? names.join(' · ') : `${names.slice(0, 2).join(' · ')} 외 ${names.length - 2}곳`;
   const btn = c => `<button type="button" data-cot="${esc(c.id)}" aria-pressed="${cos.includes(c.id)}"${S.tab === 'compare' && c.id === 'common' ? ' disabled' : ''}><span>${esc(c.name)}</span><small>${counts[c.id] || 0}${unit}</small></button>`;
   const groups = [['손해보험', S.sorted.filter(c => c.type === '손해보험')], ['생명보험', S.sorted.filter(c => c.type === '생명보험')], ['공통 (법령·표준약관·익명 사례)', S.sorted.filter(c => c.id === 'common')]];
-  $('#coPick').innerHTML = `<button type="button" class="cp-head" id="cpToggle" aria-expanded="${S.cpOpen}" aria-controls="cpBody"><span class="lb">보험사 선택</span><span class="sel">${esc(summary)}</span><span class="tg">${S.cpOpen ? '닫기' : '고르기'}</span></button>`
-    + (cos.length && !S.cpOpen ? `<div class="cp-sel">${cos.map(id => `<button type="button" data-cot="${esc(id)}" aria-label="${esc(coName(id))} 선택 해제">${esc(coName(id))}<span aria-hidden="true">×</span></button>`).join('')}<button type="button" data-cosel="none" style="background:transparent;color:var(--muted);border-color:var(--line)">전체 보기</button></div>` : '')
-    + (S.cpOpen ? `<div class="cp-body" id="cpBody"><div class="cp-acts"><button type="button" data-cosel="none"${cos.length ? '' : ' aria-pressed="true"'}>전체 보험사</button><button type="button" data-cosel="손해보험">손해보험사만</button><button type="button" data-cosel="생명보험">생명보험사만</button></div>
+  $('#coPick').innerHTML = (wide ? `<div class="cp-head"><span class="lb">보험사 선택</span><span class="sel">${esc(summary)}</span></div>`
+    : `<button type="button" class="cp-head" id="cpToggle" aria-expanded="${S.cpOpen}" aria-controls="cpBody"><span class="lb">보험사 선택</span><span class="sel">${esc(summary)}</span><span class="tg">${S.cpOpen ? '닫기' : '고르기'}</span></button>`)
+    + (cos.length && !open ? `<div class="cp-sel">${cos.map(id => `<button type="button" data-cot="${esc(id)}" aria-label="${esc(coName(id))} 선택 해제">${esc(coName(id))}<span aria-hidden="true">×</span></button>`).join('')}<button type="button" data-cosel="none" style="background:transparent;color:var(--muted);border-color:var(--line)">전체 보기</button></div>` : '')
+    + (open ? `<div class="cp-body" id="cpBody"><div class="cp-acts"><button type="button" data-cosel="none"${cos.length ? '' : ' aria-pressed="true"'}>전체 보험사</button><button type="button" data-cosel="손해보험">손해보험사만</button><button type="button" data-cosel="생명보험">생명보험사만</button></div>
       ${groups.map(([t, cs]) => cs.length ? `<h4>${esc(t)}</h4><div class="cp-grid" role="group" aria-label="${esc(t)}">${cs.map(btn).join('')}</div>` : '').join('')}
-      <button type="button" class="primary cp-done" id="cpDone">선택 완료 · ${cos.length ? `${cos.length}곳` : '전체'} 보기</button></div>` : '');
+      ${wide ? '' : `<button type="button" class="primary cp-done" id="cpDone">선택 완료 · ${cos.length ? `${cos.length}곳` : '전체'} 보기</button>`}</div>` : '');
 }
 function fillSelect(el, label, values, cur) {
   el.innerHTML = `<option value="">${esc(label)}</option>` + values.map(v => `<option${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
@@ -335,7 +329,7 @@ function render() {
   renderSync(); renderKpis(); renderBanner(); renderCoPick();
   for (const v of TABS) $(`#view-${v}`).hidden = S.tab !== v;
   document.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab === S.tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const n = cmpProducts().length; $('#cmpBadge').hidden = !n; $('#cmpBadge').textContent = n;
+  const n = cmpProducts().length; document.querySelectorAll('[data-cmp-badge]').forEach(b => { b.hidden = !n; b.textContent = n; });
   if (S.tab === 'terms') renderTerms(); else if (S.tab === 'compare') renderCompare(); else renderCases();
 }
 
@@ -555,6 +549,7 @@ async function check(manual) {
 function setTab(t) { const n = TABS.includes(t) ? t : 'terms'; if (n !== S.tab) $('#scroller').scrollTop = 0; S.tab = n; render(); }
 const onHash = () => setTab(location.hash.replace('#', ''));
 window.addEventListener('hashchange', onHash);
+WIDE.addEventListener('change', () => render());
 
 const bindInput = (sel, key) => {
   const el = $(sel); el.value = S.ui[key] || '';
@@ -654,7 +649,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 setInterval(() => { if (document.visibilityState === 'visible' && S.loaded) check(false); }, POLL_MS);
 
 // 안드로이드 앱 뒤로가기: 대화상자 → 보험사 선택 닫기 → 약관 탭 → 앱 종료
-window.__appBack = () => { if (dlg.open) { closeDlg(); return true; } if (S.cpOpen) { S.cpOpen = false; render(); return true; } if (S.tab !== 'terms') { location.hash = '#terms'; return true; } return false; };
+window.__appBack = () => { if (dlg.open) { closeDlg(); return true; } if (S.cpOpen && !WIDE.matches) { S.cpOpen = false; render(); return true; } if (S.tab !== 'terms') { location.hash = '#terms'; return true; } return false; };
 
 // PWA 서비스 워커 (https 또는 localhost에서만)
 if (!IS_APP && 'serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {

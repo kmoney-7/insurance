@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>보험 분석</title>
-<meta name="claude:search" content="보험사별 상품 약관과 실제 보상 사례·판례를 검색하고 비교하는 보험 분석 대시보드입니다. 보험사를 골라서 약관 탭에서 보험사별 상품의 보장과 특징, 적용 법령·표준약관, 이력을 보고, 판례 탭에서 보험사별 대법원 판례를 결과별로 찾아봅니다. 상품 비교 탭에서 상품 3개까지 보장을 나란히 비교합니다. 연한 녹색 머리띠와 흰 카드 목록으로 된 모바일 설치형 웹앱(PWA)이며 PC에서도 갤럭시 폴드5 펼친 화면 비율 그대로 보입니다.">
+<meta name="claude:search" content="보험사별 상품 약관과 실제 보상 사례·판례를 검색하고 비교하는 보험 분석 대시보드입니다. 보험사를 골라서 약관 탭에서 보험사별 상품의 보장과 특징, 적용 법령·표준약관, 이력을 보고, 판례 탭에서 보험사별 대법원 판례를 결과별로 찾아봅니다. 상품 비교 탭에서 상품 3개까지 보장을 나란히 비교합니다. 연한 녹색 머리띠와 흰 카드 목록으로 된 모바일 설치형 웹앱(PWA)이며 휴대폰은 갤럭시 폴드5 펼친 화면 기준 배치이고, PC에서는 왼쪽 보험사 목록과 위쪽 탭이 있는 넓은 대시보드로 보입니다.">
 <meta name="theme-color" content="#237a61">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="보험분석">
@@ -28,6 +28,11 @@
         <button id="btnRefresh" class="mini" type="button" title="업데이트 확인">업데이트 확인</button>
         <button id="btnData" class="mini" type="button" title="데이터 관리">데이터</button>
       </div>
+      <nav class="tabs" aria-label="메뉴">
+        <a href="#terms" data-tab="terms">보험상품 약관</a>
+        <a href="#compare" data-tab="compare">상품 비교<span class="nb" data-cmp-badge hidden></span></a>
+        <a href="#cases" data-tab="cases">보상 사례·판례</a>
+      </nav>
     </div>
     <p id="sync" class="sync">데이터 불러오는 중…</p>
     <div id="kpis" class="kpis"></div>
@@ -94,7 +99,7 @@
 
 <nav class="bottom" aria-label="메뉴">
   <a href="#terms" data-tab="terms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6 M9 12h8 M9 16h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>약관</a>
-  <a href="#compare" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v16H3z M14 4h7v16h-7z M5.5 9h2 M5.5 13h2 M16.5 9h2 M16.5 13h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>상품 비교<span id="cmpBadge" class="nb" hidden></span></a>
+  <a href="#compare" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v16H3z M14 4h7v16h-7z M5.5 9h2 M5.5 13h2 M16.5 9h2 M16.5 13h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>상품 비교<span id="cmpBadge" class="nb" data-cmp-badge hidden></span></a>
   <a href="#cases" data-tab="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18 M5 7h14 M3 15l3-8 3 8a3 3 0 0 1-6 0z M15 15l3-8 3 8a3 3 0 0 1-6 0z M8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>사례·판례</a>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>

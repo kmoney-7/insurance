@@ -350,6 +350,8 @@ for p in products:
     for cov in more.ENRICH.get(p["id"], []):
         p["coverages"].append({"name": cov[0], "trigger": cov[1], "amount": cov[2]})
 cases.extend(more.extra_cases(C))
+import real_data_2026 as y2026
+cases.extend(y2026.cases_2026(C))
 for c in cases:   # 사건번호 확인으로 보강
     if c["id"] == "p-hd-unlicensed":
         c.update(caseNo="2025다215363", dateLabel="선고", org="대법원 제1부",
@@ -357,7 +359,7 @@ for c in cases:   # 사건번호 확인으로 보강
 assert len({p["id"] for p in products}) == len(products), "상품 id 중복"
 assert len({c["id"] for c in cases}) == len(cases), "판례 id 중복"
 
-meta = {"schema": 2, "updatedAt": "2026-12-12T17:30:00+09:00", "dataset": "real",
+meta = {"schema": 2, "updatedAt": "2026-12-12T18:00:00+09:00", "dataset": "real",
         "note": "실제 공개 자료 기반. 상품은 보험사 출시 발표 기사, 공통 항목은 법령·표준약관, 판례는 판결문·법률 보도에서 확인한 내용만 요약했습니다. 보험금 판단은 약관 원문과 판결문으로 확인하세요."}
 
 

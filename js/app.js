@@ -93,10 +93,11 @@ function renderKpis() {
       + kpi(f.filter(x => x.isNew).length, '신규 상품 (30일)', true) + kpi(f.filter(x => x.isChanged).length, '약관 변경 (30일)', true)
       + kpi(S.products.filter(p => p.status === '판매중지').length, '판매중지');
   } else {
-    const n = k => S.cases.filter(c => c.kind === k).length;
-    const paid = S.cases.filter(c => c.result === '지급' || c.result === '일부지급').length;
-    $('#kpis').innerHTML = kpi(S.cases.length, '전체 사례') + kpi(n('판례'), '판례') + kpi(n('분쟁조정'), '분쟁조정') + kpi(n('보상사례'), '보상 사례')
-      + kpi(S.cases.length ? Math.round(paid / S.cases.length * 100) + '%' : '-', '가입자 측 전부·일부 인정', true);
+    const y = S.cases.filter(c => caseAge(c) <= 365);
+    const paid = y.filter(c => c.result === '지급' || c.result === '일부지급').length;
+    $('#kpis').innerHTML = kpi(S.cases.filter(c => caseAge(c) <= RECENT).length, '최근 30일', true) + kpi(y.length, '최근 1년')
+      + kpi(y.filter(c => c.kind === '분쟁조정').length, '분쟁조정 (1년)') + kpi(S.cases.length, '전체 사례')
+      + kpi(y.length ? Math.round(paid / y.length * 100) + '%' : '-', '가입자 측 인정 (1년)', true);
   }
 }
 function renderBanner() {
@@ -153,7 +154,7 @@ function productCard(p) {
     <div class="meta">${esc(coName(p.company))}${p.version ? ` · v${esc(p.version)}` : ''}${p.updatedAt ? ` · ${esc(p.dateLabel || '최종 개정')} ${esc(p.updatedAt)}` : ''}</div>
     <p class="cov">${((p.coverages || []).length ? p.coverages : (p.clauses || []).map(c => ({ name: c.no }))).slice(0, 4).map(c => h(c.name)).join(' · ')}</p>
     ${snip ? `<p class="snip">${h(snip)}</p>` : ''}
-    ${last ? `<p class="last">${last.date ? esc(last.date) + ' · ' : ''}${h(last.summary)}</p>` : ''}`, `data-p="${esc(p.id)}"`, ((f) => f.isNew ? 'is-new' : f.isChanged ? 'is-chg' : '')(C.flags(p, S.today, S.diff)));
+    ${last ? `<p class="last">${last.date ? esc(last.date) + ' · ' : ''}${h(last.summary)}</p>` : ''}`, `data-p="${esc(p.id)}"`, ((f) => f.isNew || f.isChanged ? 'is-upd' : '')(C.flags(p, S.today, S.diff)));
 }
 function renderTerms() {
   const u = S.ui;
@@ -163,8 +164,8 @@ function renderTerms() {
   if (!$('#fStatus option[value=since]') && (S.diff.added.length || S.diff.changed.length)) $('#fStatus').insertAdjacentHTML('beforeend', '<option value="since">지난 확인 이후 업데이트</option>');
   $('#fStatus').value = u.fStatus; $('#sTerms').value = u.sTerms;
   const list = C.sortProducts(filteredProducts(), u.sTerms, S.rank, S.today);
-  const nNew = list.filter(p => C.flags(p, S.today, S.diff).isNew).length;
-  $('#countTerms').innerHTML = `${list.length}개 상품${u.qTerms ? ` · '${esc(u.qTerms)}' 검색 결과` : ''}${nNew ? ` · 신규 ${nNew}개` : ''} <span class="legend-new"><i></i>최근 30일 신규</span> <span class="legend-new"><i class="c"></i>최근 30일 개정</span>`;
+  const nUpd = list.filter(p => { const f = C.flags(p, S.today, S.diff); return f.isNew || f.isChanged; }).length;
+  $('#countTerms').innerHTML = `${list.length}개 상품${u.qTerms ? ` · '${esc(u.qTerms)}' 검색 결과` : ''}${nUpd ? ` · 최근 30일 갱신 ${nUpd}개` : ''} <span class="legend-new"><i></i>최근 30일 갱신</span>`;
   $('#listTerms').innerHTML = renderGroups(list, u.sTerms, productCard, '개 상품');
 }
 
@@ -181,18 +182,20 @@ function caseCard(c) {
   const snip = q ? C.snippet([c.facts, c.decision, ...(c.points || [])], q) : '';
   return cardWrap(`<div class="badges"><span class="b kind">${esc(c.kind)}</span>${isNew ? '<span class="b new">NEW</span>' : ''}<span class="b">${esc(c.category)}</span>${c._local ? '<span class="b loc">이 기기 수정</span>' : ''}${c.sample ? '<span class="b">샘플</span>' : ''}</div>
     <h3>${h(c.title)}</h3>
-    <div class="meta">${esc(coName(c.company))} · ${h(c.org)} · ${esc(c.dateLabel || '선고')} ${esc(c.date)}</div>
+    <div class="meta">${esc(coName(c.company))} · ${h(c.org)} · ${esc(c.dateLabel || '선고')} ${esc(c.dateText || c.date)}</div>
     <div class="meta">${h(c.caseNo)}</div>
     <p class="cov">${resLabel(c.result)} — ${h(c.issue)}</p>
     ${snip ? `<p class="snip">${h(snip)}</p>` : ''}`, `data-c="${esc(c.id)}"`);
 }
-function renderChart(list) {
+const RECENT = C.RECENT_DAYS;
+const caseAge = c => { const d = C.daysAgo(c.date, S.today); return d < 0 ? 0 : d; };
+function renderChart(list, scope) {
   const stats = C.resultStats(list, S.rank);
   const paid = list.filter(c => c.result !== '부지급').length;
   const max = Math.max(1, ...stats.map(s => s.total));
   const seg = (s, k, cls) => s[k] ? `<span class="${cls}" style="width:${s[k] / max * 100}%" data-tip="${esc(coName(s.company))} · ${k} ${s[k]}건"></span>` : '';
   $('#chart').innerHTML = `<h2>${list.length}건 중 ${paid}건이 가입자 측 전부·일부 인정</h2>
-    <p class="sub">보험사별 결과 분포 (가입자 기준) · 현재 검색·필터 기준</p>
+    <p class="sub">보험사별 결과 분포 (가입자 기준) · ${esc(scope)} · 현재 검색·필터 기준</p>
     <div class="legend"><span><span class="dot d1"></span>지급·가입자 유리</span><span><span class="dot d2"></span>일부지급</span><span><span class="dot d3"></span>부지급·보험사 유리</span></div>
     <div class="rows">${stats.map(s => `<div class="row"><span class="nm">${esc(coName(s.company))}</span><div class="bar">${seg(s, '지급', 's1')}${seg(s, '일부지급', 's2')}${seg(s, '부지급', 's3')}</div><span class="n">${s.total}건</span></div>`).join('') || '<p class="sub">표시할 사례가 없습니다.</p>'}</div>`;
 }
@@ -201,11 +204,19 @@ function renderCases() {
   chips($('#chipsCases'), 'coCases', filteredCases(true));
   fillSelect($('#fCaseCat'), '전체 분류', uniq(S.cases.map(c => c.category)), u.fCaseCat);
   $('#fKind').value = u.fKind; $('#fResult').value = u.fResult; $('#sCases').value = u.sCases;
-  const base = filteredCases();
-  renderChart(base);
-  const list = C.sortCases(base, u.sCases, S.rank);
-  $('#countCases').textContent = `${list.length}건${u.qCases ? ` · '${u.qCases}' 검색 결과` : ''}`;
-  $('#listCases').innerHTML = renderGroups(list, u.sCases, caseCard, '건');
+  const all = C.sortCases(filteredCases(), u.sCases, S.rank);
+  const recent = all.filter(c => caseAge(c) <= RECENT), year = all.filter(c => caseAge(c) <= 365), older = all.length - year.length;
+  const tier = S.caseTier || 0;
+  const shown = tier === 0 ? recent : tier === 1 ? year : all;
+  renderChart(tier === 2 ? all : year, tier === 2 ? '전체 기간' : '최근 1년');
+  $('#countCases').textContent = `최근 30일 ${recent.length}건 · 최근 1년 ${year.length}건 · 전체 ${all.length}건${u.qCases ? ` · '${u.qCases}' 검색 결과` : ''}`;
+  const head = tier === 0 ? `<h2 class="tier">최근 30일 <small>${recent.length}건</small></h2>` : tier === 1 ? `<h2 class="tier">최근 1년 <small>${year.length}건</small></h2>` : `<h2 class="tier">전체 기간 <small>${all.length}건</small></h2>`;
+  const body = shown.length ? renderGroups(shown, u.sCases, caseCard, '건')
+    : `<p class="empty">${all.length ? '최근 30일 안의 사례가 없습니다. 아래 더보기로 지난 1년 사례를 볼 수 있습니다.' : '조건에 맞는 항목이 없습니다. 검색어나 필터를 바꿔 보세요.'}</p>`;
+  const more = tier === 0 && year.length > recent.length ? `<button type="button" class="more" data-more="1">더보기 · 최근 1년 사례 ${year.length - recent.length}건</button>`
+    : tier <= 1 && older ? `<button type="button" class="more" data-more="2">더보기 · 1년 이전 판례 ${older}건</button>`
+    : tier > 0 ? `<button type="button" class="more ghost" data-more="0">접기 · 최근 30일만 보기</button>` : '';
+  $('#listCases').innerHTML = head + body + more;
 }
 
 function render() {
@@ -251,7 +262,7 @@ function showCase(id) {
   const q = S.ui.qCases, h = s => C.highlight(s, q);
   const p = S.products.find(x => x.id === c.relatedProduct);
   openDlg(head(`${esc(coName(c.company))} · ${esc(c.kind)} · ${esc(c.category)}`, h(c.title), resLabel(c.result).replace('class="res"', 'class="b" style="background:#fff;color:#10201c"')) + `<div class="db">
-    <dl class="facts">${fact('구분', esc(c.kind))}${fact('결과', resLabel(c.result))}${fact('기관', h(c.org))}${fact(c.dateLabel || '일자', esc(c.date))}${fact('사건·관리번호', h(c.caseNo))}${fact('인정 금액', c.amount ? esc(Number(c.amount).toLocaleString('ko-KR')) + '원' : '')}</dl>
+    <dl class="facts">${fact('구분', esc(c.kind))}${fact('결과', resLabel(c.result))}${fact('기관', h(c.org))}${fact(c.dateLabel || '일자', esc(c.dateText || c.date))}${fact('사건·관리번호', h(c.caseNo))}${fact('인정 금액', c.amount ? esc(Number(c.amount).toLocaleString('ko-KR')) + '원' : '')}</dl>
     <h3>사실관계</h3><p class="para">${h(c.facts)}</p>
     <h3>쟁점</h3><p class="para">${h(c.issue)}</p>
     <h3>판단</h3><p class="para">${h(c.decision)}</p>
@@ -441,6 +452,7 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('button,[data-p],[data-c]'); if (!t) return;
   const d = t.dataset;
   if (d.co !== undefined) { S.ui[t.closest('#chipsTerms') ? 'coTerms' : 'coCases'] = d.co; saveUI(); render(); return; }
+  if (d.more !== undefined) { const top = Number(d.more) === 0; S.caseTier = Number(d.more); render(); if (top) $('#countCases').scrollIntoView({ block: 'start' }); return; }
   if (d.p) return showProduct(d.p);
   if (d.c) return showCase(d.c);
   if (d.openP) return showProduct(d.openP);

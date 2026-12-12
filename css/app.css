@@ -75,11 +75,14 @@ main{padding-top:16px}
 .card{display:block;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:0;font-size:15px}
 .card:hover{border-color:var(--link)}
 /* 최근 30일 신규 상품: 연한 연두 바탕 + 왼쪽 강조선 / 개정 상품: 연한 살구 바탕 */
-.card.is-new{background:light-dark(#f4fbe8,#1b2f22);border-color:light-dark(#b9dd8a,#3f6b3a);box-shadow:inset 4px 0 0 light-dark(#8cc63f,#7fbf4d)}
-.card.is-chg{background:light-dark(#fff6f2,#2d2220);border-color:light-dark(#f6c7b8,#6b4a40)}
+.card.is-upd{background:light-dark(#eaf7ee,#17301f);border-color:light-dark(#b6dfc2,#355c40)}
 .legend-new{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
-.legend-new i{width:14px;height:14px;border-radius:4px;background:light-dark(#f4fbe8,#1b2f22);border:1px solid light-dark(#b9dd8a,#3f6b3a);box-shadow:inset 3px 0 0 light-dark(#8cc63f,#7fbf4d)}
-.legend-new i.c{background:light-dark(#fff6f2,#2d2220);border-color:light-dark(#f6c7b8,#6b4a40);box-shadow:none}
+.legend-new i{width:14px;height:14px;border-radius:4px;background:light-dark(#eaf7ee,#17301f);border:1px solid light-dark(#b6dfc2,#355c40)}
+/* 상품 카드는 색 없이: 배지는 모두 무채색 */
+.card[data-p] .b{background:var(--soft);color:var(--muted);box-shadow:none}
+.tier{font-size:17px;margin:6px 0 12px}.tier small{font-size:14px;color:var(--muted);font-weight:600;margin-left:4px}
+.more{display:block;width:100%;margin:18px 0 6px;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.more:hover{border-color:var(--btn)}.more.ghost{background:transparent;color:var(--muted)}
 .card h3{font-size:17px;line-height:1.35;margin:6px 0 4px}
 .card .meta{font-size:13px;color:var(--muted)}
 .card .cov{font-size:14px;margin:8px 0 0;color:var(--ink)}

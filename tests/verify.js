@@ -17,6 +17,8 @@ ok('사례 데이터 형식 오류 없음', () => assert.deepStrictEqual(C.valid
 ok('모든 보험사에 약관 1건 이상', () => ids.forEach(id => assert(products.some(p => p.company === id), id)));
 ok('샘플 데이터 없음, 모든 항목에 출처 링크', () => [...products, ...cases].forEach(x => { assert.strictEqual(x.sample, false, x.id); assert(/^https?:\/\//.test(x.source || ''), x.id); }));
 ok('판례 없는 보험사 없음 (공통 제외)', () => ids.filter(id => id !== 'common' && ['hyundai','samsungfire','db','kb','meritz','hanwhagen','lotte','heungkuk','samsunglife','hanwhalife','kyobo'].includes(id)).forEach(id => assert(cases.some(c => c.company === id), id)));
+ok('보상 사례·판례: 최근 30일·최근 1년 사례 존재', () => { const age = c => C.daysAgo(c.date, TODAY); const r = cases.filter(c => age(c) >= 0 && age(c) <= 30).length, y = cases.filter(c => age(c) >= 0 && age(c) <= 365).length; assert(r >= 3, '30일 ' + r); assert(y >= 30, '1년 ' + y); assert(cases.every(c => age(c) >= 0), '미래 날짜'); });
+ok('게시 월만 아는 사례는 dateText 표시', () => { for (const c of cases.filter(c => c.dateLabel === '게시')) assert(/^\d{4}년 \d{1,2}월$/.test(c.dateText || ''), c.id); });
 ok('최근 30일 신상품(NEW) 존재', () => { const n = products.filter(p => C.flags(p, TODAY).isNew).map(p => p.id); assert(n.length >= 3, n.join()); });
 ok('판례마다 사건번호·선고일·결과 기재', () => cases.forEach(c => { assert(c.caseNo && c.date && ['지급', '일부지급', '부지급'].includes(c.result), c.id); }));
 ok('상품의 적용 법령·표준약관 링크가 실제로 존재', () => products.forEach(p => (p.standards || []).forEach(s => assert(products.some(x => x.id === s && x.company === 'common'), `${p.id}→${s}`))));
@@ -34,7 +36,7 @@ ok('검색: 띄어쓰기 무시 + 여러 단어 AND', () => {
   const r2 = products.filter(p => C.matches(C.productText(p, cmap), '현대해상 치매'));
   assert.deepStrictEqual(r2.map(p => p.id), ['hd-caredouble']);
   const r3 = cases.filter(c => C.matches(C.caseText(c, cmap), '백내장'));
-  assert.deepStrictEqual(r3.map(c => c.id).sort(), ['p-cm-2022da225729', 'p-cm-2023da205487', 'p-cm-cataract']);
+  assert.deepStrictEqual(r3.map(c => c.id).sort(), ['p-cm-2022da225729', 'p-cm-2023da205487', 'p-cm-cataract', 'p-cm-varicose']);
   assert.deepStrictEqual(cases.filter(c => C.matches(C.caseText(c, cmap), '2023다283913')).map(c => c.company), ['hyundai']);
   assert.strictEqual(products.filter(p => C.matches(C.productText(p, cmap), '존재하지않는검색어')).length, 0);
 });

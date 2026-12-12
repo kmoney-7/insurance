@@ -345,6 +345,9 @@ for c in companies:
     c["order"] = more.ORDER_FIX.get(c["id"], c["order"])
 companies[-1:-1] = more.EXTRA_COMPANIES          # 'common' 은 맨 뒤 유지
 companies.sort(key=lambda c: c["order"])
+for c in companies:
+    if c["id"] in more.PUB_CO: c["pubCo"] = more.PUB_CO[c["id"]]
+assert all(c.get("pubCo") for c in companies if c["id"] != "common"), "상품공시실 주소 누락"
 products.extend(more.extra_products(P))
 for p in products:
     for cov in more.ENRICH.get(p["id"], []):

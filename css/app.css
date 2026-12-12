@@ -164,3 +164,6 @@ textarea.json{width:100%;min-height:200px;font:13px/1.4 ui-monospace,Consolas,mo
 @media(min-width:900px){#toast{bottom:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:13px}.stack td:empty{display:none}}
+.terms-tip{font-size:13px;color:var(--muted);background:var(--soft);border-radius:10px;padding:8px 10px;margin:10px 0 0}
+.acts a.terms-go{background:var(--btn);color:#fff;border-color:var(--btn)}
+.acts.top{margin-top:14px}

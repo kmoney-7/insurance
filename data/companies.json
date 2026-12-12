@@ -13,7 +13,8 @@
    "order": 1,
    "site": "https://www.hi.co.kr",
    "pub": "https://kpub.knia.or.kr",
-   "pinned": true
+   "pinned": true,
+   "pubCo": "https://www.hi.co.kr/serviceAction.do?menuId=100932"
   },
   {
    "id": "samsungfire",
@@ -21,7 +22,8 @@
    "type": "손해보험",
    "order": 2,
    "site": "https://www.samsungfire.com",
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.samsungfire.com/vh/page/VH.HPIF0103.do"
   },
   {
    "id": "db",
@@ -29,7 +31,8 @@
    "type": "손해보험",
    "order": 3,
    "site": "https://www.idbins.com",
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.idbins.com/FWMAIV1534.do"
   },
   {
    "id": "kb",
@@ -37,7 +40,8 @@
    "type": "손해보험",
    "order": 4,
    "site": "https://www.kbinsure.co.kr",
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.kbinsure.co.kr/CG802030001.ec"
   },
   {
    "id": "meritz",
@@ -45,7 +49,8 @@
    "type": "손해보험",
    "order": 5,
    "site": "https://www.meritzfire.com",
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/"
   },
   {
    "id": "hanwhagen",
@@ -53,7 +58,8 @@
    "type": "손해보험",
    "order": 6,
    "site": "https://www.hwgeneralins.com",
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.hwgeneralins.com/notice/ir/product-main.do"
   },
   {
    "id": "lotte",
@@ -61,7 +67,8 @@
    "type": "손해보험",
    "order": 7,
    "site": "https://www.lotteins.co.kr",
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp"
   },
   {
    "id": "heungkuk",
@@ -69,7 +76,8 @@
    "type": "손해보험",
    "order": 8,
    "site": "https://www.heungkukfire.co.kr",
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.heungkukfire.co.kr/FRW/announce/goodsUseInfo.do"
   },
   {
    "id": "nhfire",
@@ -77,7 +85,8 @@
    "type": "손해보험",
    "order": 9,
    "site": "https://www.nhfire.co.kr",
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.nhfire.co.kr/disclosure/product-disclosure/ins-product"
   },
   {
    "id": "hana",
@@ -85,7 +94,8 @@
    "type": "손해보험",
    "order": 10,
    "site": "https://www.hanainsure.co.kr",
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct"
   },
   {
    "id": "linafire",
@@ -93,7 +103,8 @@
    "type": "손해보험",
    "order": 11,
    "site": null,
-   "pub": "https://kpub.knia.or.kr"
+   "pub": "https://kpub.knia.or.kr",
+   "pubCo": "https://www.chubb.com/kr-kr/disclosure/product-disclosure.html"
   },
   {
    "id": "samsunglife",
@@ -101,7 +112,8 @@
    "type": "생명보험",
    "order": 20,
    "site": "https://www.samsunglife.com",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M"
   },
   {
    "id": "hanwhalife",
@@ -109,7 +121,8 @@
    "type": "생명보험",
    "order": 21,
    "site": "https://www.hanwhalife.com",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.hanwhalife.com/main/disclosure/goods/disclosurenotice/DF_GDDN000_P10000.do"
   },
   {
    "id": "kyobo",
@@ -117,7 +130,8 @@
    "type": "생명보험",
    "order": 22,
    "site": "https://www.kyobo.com",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.kyobo.com/dgt/web/product-official/information"
   },
   {
    "id": "shinhan",
@@ -125,7 +139,8 @@
    "type": "생명보험",
    "order": 24,
    "site": "https://www.shinhanlife.co.kr",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.shinhanlife.co.kr/hp/cdhb0110.do"
   },
   {
    "id": "nhlife",
@@ -133,7 +148,8 @@
    "type": "생명보험",
    "order": 25,
    "site": "https://www.nhlife.co.kr",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.nhlife.co.kr/ho/on/HOON0004M00.nhl"
   },
   {
    "id": "tongyang",
@@ -141,7 +157,8 @@
    "type": "생명보험",
    "order": 26,
    "site": "https://www.myangel.co.kr",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://pbano.myangel.co.kr/notice/product/WE_PA_AP_01_00_00.jsp"
   },
   {
    "id": "kblife",
@@ -149,7 +166,8 @@
    "type": "생명보험",
    "order": 27,
    "site": "https://www.kblife.co.kr",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.kblife.co.kr/insurance-product/searchProduct05.do?productType=0"
   },
   {
    "id": "dblife",
@@ -157,7 +175,8 @@
    "type": "생명보험",
    "order": 28,
    "site": "https://www.idblife.com",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.idblife.com/notice/product/sale"
   },
   {
    "id": "hklife",
@@ -165,7 +184,8 @@
    "type": "생명보험",
    "order": 29,
    "site": "https://www.heungkuklife.co.kr",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.heungkuklife.co.kr/front/public/saleProduct.do?searchFlgSale=Y"
   },
   {
    "id": "abl",
@@ -173,7 +193,8 @@
    "type": "생명보험",
    "order": 30,
    "site": "https://www.abllife.co.kr",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.abllife.co.kr/st/pban/prdtPban/whlPrdt/whlPrdt1/whlPrdt11?page=index"
   },
   {
    "id": "lina",
@@ -181,7 +202,8 @@
    "type": "생명보험",
    "order": 31,
    "site": "https://www.lina.co.kr",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0"
   },
   {
    "id": "kdb",
@@ -189,7 +211,8 @@
    "type": "생명보험",
    "order": 32,
    "site": "https://www.kdblife.co.kr",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P"
   },
   {
    "id": "metlife",
@@ -197,7 +220,8 @@
    "type": "생명보험",
    "order": 33,
    "site": "https://www.metlife.co.kr",
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://brand.metlife.co.kr/pn/mcvrgProd/retrieveMcvrgProdMain.do"
   },
   {
    "id": "imlife",
@@ -205,7 +229,8 @@
    "type": "생명보험",
    "order": 34,
    "site": null,
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.imlifeins.co.kr/BA/BA_A020.do"
   },
   {
    "id": "fubon",
@@ -213,7 +238,8 @@
    "type": "생명보험",
    "order": 35,
    "site": null,
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.fubonhyundai.com/#IP100000000000"
   },
   {
    "id": "chubb",
@@ -221,7 +247,8 @@
    "type": "생명보험",
    "order": 36,
    "site": null,
-   "pub": "https://pub.insure.or.kr"
+   "pub": "https://pub.insure.or.kr",
+   "pubCo": "https://www.chubblife.co.kr/front/official/sale/listSale.do?searchCateCd=S1"
   },
   {
    "id": "common",

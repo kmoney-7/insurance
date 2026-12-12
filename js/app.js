@@ -79,6 +79,13 @@ function renderSync() {
     ? `<i></i>${S.base ? '동기화 서버' : '서버'} 연결 · 30초마다 자동 업데이트 · 데이터 기준 ${esc(t)} · 확인 ${esc(fmtTime(S.lastCheck))}`
     : `<i class="off"></i>${S.baseFailed ? '동기화 서버 연결 안 됨 · 내장 데이터 사용' : IS_APP ? '앱 내장 데이터' : '단독 모드'} · 수정 내용은 이 기기에만 저장 · 데이터 기준 ${esc(t)}`;
 }
+async function copyText(text) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+    document.body.append(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch { return false; }
+}
 function toast(msg) {
   const el = $('#toast'); el.textContent = msg; el.classList.add('on');
   clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200);
@@ -118,7 +125,7 @@ function fillSelect(el, label, values, cur) {
 const uniq = a => [...new Set(a.filter(Boolean))].sort((x, y) => x.localeCompare(y, 'ko'));
 function groupHead(cid, n, unit) {
   const c = S.cmap[cid] || { name: cid };
-  return `<div class="ghead"><h2>${esc(c.name)}</h2>${c.pinned ? '<span class="pin">우선 표시</span>' : ''}<span>${esc(c.type || '')} · ${n}${unit}</span>${c.pub ? `<a href="${esc(c.pub)}" target="_blank" rel="noopener">${cid === 'common' ? '법령 원문' : '공시실 원문'}</a>` : ''}</div>`;
+  return `<div class="ghead"><h2>${esc(c.name)}</h2>${c.pinned ? '<span class="pin">우선 표시</span>' : ''}<span>${esc(c.type || '')} · ${n}${unit}</span>${c.pubCo || c.pub ? `<a href="${esc(c.pubCo || c.pub)}" target="_blank" rel="noopener">${cid === 'common' ? '법령 원문' : '상품공시실'}</a>` : ''}</div>`;
 }
 const cardWrap = (inner, attr, cls = '') => `<div class="card${cls ? ' ' + cls : ''}" role="button" tabindex="0" ${attr}>${inner}</div>`;
 function renderGroups(list, sortMode, cardFn, unit) {
@@ -234,6 +241,8 @@ function closeDlg() { try { dlg.close(); } catch { dlg.removeAttribute('open'); 
 const head = (co, title, badges) => `<div class="dh"><div><div class="co">${co}</div><h2>${title}</h2>${badges ? `<div class="badges" style="margin-top:8px">${badges}</div>` : ''}</div><button type="button" data-close>닫기</button></div>`;
 const fact = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>` : '';
 
+const termsLink = (p, co) => p.company !== 'common' && (co.pubCo || co.pub)
+  ? `<a class="terms-go" href="${esc(co.pubCo || co.pub)}" target="_blank" rel="noopener" data-copy="${esc(p.name)}">약관 보기 (${esc(co.name)} 상품공시실)</a>` : '';
 function showProduct(id) {
   const p = S.products.find(x => x.id === id); if (!p) return;
   const q = S.ui.qTerms, h = s => C.highlight(s, q);
@@ -244,6 +253,7 @@ function showProduct(id) {
   const co = S.cmap[p.company] || {};
   openDlg(head(`${esc(coName(p.company))} · ${esc(p.category)}`, h(p.name), productBadges(p)) + `<div class="db">
     <dl class="facts">${fact('상태', esc(p.status))}${p.version ? fact('버전', 'v' + esc(p.version)) : ''}${fact(p.dateLabel || '출시일', esc(p.launchDate))}${p.updatedAt && p.updatedAt !== p.launchDate ? fact('최종 개정', esc(p.updatedAt)) : ''}${fact('가입나이', esc(p.joinAge))}${fact('보험기간', esc(p.period))}${fact('납입기간', esc(p.payPeriod))}</dl>
+    ${termsLink(p, co) ? `<div class="acts top">${termsLink(p, co)}</div>` : ''}
     ${(p.coverages || []).length ? `<h3>${p.company === 'common' ? '핵심 기준' : '주요 보장·특징'}</h3>
     <table class="stack"><thead><tr><th>담보·특징</th><th>내용</th><th>금액·비율</th></tr></thead><tbody>${p.coverages.map(c => `<tr><td data-l="담보·특징"><b>${h(c.name)}</b></td><td data-l="내용">${h(c.trigger)}</td><td data-l="금액·비율">${c.amount ? h(c.amount) : '<span class="sub">원문 확인</span>'}</td></tr>`).join('')}</tbody></table>` : ''}
     ${(p.exclusions || []).length ? `<h3>보상하지 않는 사항</h3><ul class="plain">${p.exclusions.map(x => `<li>${h(x)}</li>`).join('')}</ul>` : ''}
@@ -253,8 +263,9 @@ function showProduct(id) {
     <h3>이력</h3><ol class="tl">${(p.history || []).map(x => `<li><b>${esc(x.date || '-')}</b><span>${x.version ? 'v' + esc(x.version) : ''}</span><span>${h(x.summary)}</span></li>`).join('')}</ol>
     <h3>관련 판례·사례 (${rel.length}건)</h3>
     <div class="rel">${rel.map(c => `<button type="button" data-open-c="${esc(c.id)}">${esc(coName(c.company))} · ${esc(c.title)} — ${esc(c.result)}</button>`).join('') || '<p class="sub">연결된 판례가 없습니다.</p>'}</div>
-    <p class="sub" style="margin-top:16px">${p.company === 'common' ? '법령·표준약관 요약입니다. 정확한 문언은 법령 원문을 확인하세요.' : '보험사 출시 발표·보도 내용 기준 요약입니다. 보장금액, 면책, 감액 조건은 상품공시실의 약관 원문을 확인하세요.'}</p>
-    <div class="acts">${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">${p.company === 'common' ? '원문 보기' : '출처 기사'}</a>` : ''}${co.pub && p.company !== 'common' ? `<a href="${esc(co.pub)}" target="_blank" rel="noopener">약관 원문 (상품공시실)</a>` : ''}${co.site ? `<a href="${esc(co.site)}" target="_blank" rel="noopener">${esc(co.name)} 홈페이지</a>` : ''}<button type="button" data-edit-p="${esc(p.id)}">약관 수정·개정 등록</button></div>
+    <p class="sub" style="margin-top:16px">${p.company === 'common' ? '법령·표준약관 요약입니다. 정확한 문언은 법령 원문을 확인하세요.' : '보험사 출시 발표·보도 내용 기준 요약입니다. 보장금액, 면책, 감액 조건은 약관 원문을 확인하세요.'}</p>
+    ${p.company !== 'common' && (co.pubCo || co.pub) ? `<p class="terms-tip">약관 보기를 누르면 상품명 <b>${esc(p.name)}</b>이(가) 복사되고 ${esc(co.name)} 상품공시실이 열립니다. 공시실 검색창에 붙여넣기만 하면 약관 PDF를 찾을 수 있습니다.</p>` : ''}
+    <div class="acts">${termsLink(p, co)}${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">${p.company === 'common' ? '원문 보기' : '출처 기사'}</a>` : ''}${co.site ? `<a href="${esc(co.site)}" target="_blank" rel="noopener">${esc(co.name)} 홈페이지</a>` : ''}<button type="button" data-edit-p="${esc(p.id)}">약관 수정·개정 등록</button></div>
   </div>`);
 }
 function showCase(id) {
@@ -449,6 +460,8 @@ for (const [sel, key] of [['#fCat', 'fCat'], ['#fStatus', 'fStatus'], ['#sTerms'
   $(sel).addEventListener('change', e => { S.ui[key] = e.target.value; saveUI(); render(); });
 
 document.addEventListener('click', async e => {
+  const cp = e.target.closest('a[data-copy]');
+  if (cp) { copyText(cp.dataset.copy).then(ok => toast(ok ? `상품명 복사됨: ${cp.dataset.copy} — 공시실 검색창에 붙여넣으세요` : `공시실에서 '${cp.dataset.copy}'을(를) 검색하세요`)); return; }
   const t = e.target.closest('button,[data-p],[data-c]'); if (!t) return;
   const d = t.dataset;
   if (d.co !== undefined) { S.ui[t.closest('#chipsTerms') ? 'coTerms' : 'coCases'] = d.co; saveUI(); render(); return; }

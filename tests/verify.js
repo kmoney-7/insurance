@@ -17,6 +17,7 @@ ok('사례 데이터 형식 오류 없음', () => assert.deepStrictEqual(C.valid
 ok('모든 보험사에 약관 1건 이상', () => ids.forEach(id => assert(products.some(p => p.company === id), id)));
 ok('샘플 데이터 없음, 모든 항목에 출처 링크', () => [...products, ...cases].forEach(x => { assert.strictEqual(x.sample, false, x.id); assert(/^https?:\/\//.test(x.source || ''), x.id); }));
 ok('판례 없는 보험사 없음 (공통 제외)', () => ids.filter(id => id !== 'common' && ['hyundai','samsungfire','db','kb','meritz','hanwhagen','lotte','heungkuk','samsunglife','hanwhalife','kyobo'].includes(id)).forEach(id => assert(cases.some(c => c.company === id), id)));
+ok('보험사마다 자체 상품공시실 주소 (약관 보기)', () => { for (const c of companies.filter(c => c.id !== 'common')) assert(/^https:\/\//.test(c.pubCo || ''), c.id); });
 ok('보상 사례·판례: 최근 30일·최근 1년 사례 존재', () => { const age = c => C.daysAgo(c.date, TODAY); const r = cases.filter(c => age(c) >= 0 && age(c) <= 30).length, y = cases.filter(c => age(c) >= 0 && age(c) <= 365).length; assert(r >= 3, '30일 ' + r); assert(y >= 30, '1년 ' + y); assert(cases.every(c => age(c) >= 0), '미래 날짜'); });
 ok('게시 월만 아는 사례는 dateText 표시', () => { for (const c of cases.filter(c => c.dateLabel === '게시')) assert(/^\d{4}년 \d{1,2}월$/.test(c.dateText || ''), c.id); });
 ok('최근 30일 신상품(NEW) 존재', () => { const n = products.filter(p => C.flags(p, TODAY).isNew).map(p => p.id); assert(n.length >= 3, n.join()); });

@@ -643,3 +643,38 @@ def extra_cases(C):
        ["책임보험금 한도별로 공제 판단", "구상 사건 — 결과 분류는 청구자(공단) 기준"], ["산재", "구상금", "책임보험", "장해위자료"],
        "https://casenote.kr/%EB%8C%80%EB%B2%95%EC%9B%90/2025%EB%8B%A4211133", "std-auto"),
     ]
+
+
+# 보험사별 자체 상품공시실(판매상품·약관 목록) 주소 — 2026-12-12 크롬으로 열어 확인.
+# 출처: 금융감독원 '보험회사 상품공시실 바로가기'(law.fss.or.kr is012) + 각사 홈페이지 메뉴.
+# 메리츠화재는 자동화 브라우저 차단, 한화손보는 시스템 통합 점검 중, 흥국생명은 응답 지연으로
+# 자동 확인을 못 해 금감원 목록 주소를 그대로 씀.
+PUB_CO = {
+    "hyundai": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+    "samsungfire": "https://www.samsungfire.com/vh/page/VH.HPIF0103.do",
+    "db": "https://www.idbins.com/FWMAIV1534.do",
+    "kb": "https://www.kbinsure.co.kr/CG802030001.ec",
+    "meritz": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/",
+    "hanwhagen": "https://www.hwgeneralins.com/notice/ir/product-main.do",
+    "lotte": "https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp",
+    "heungkuk": "https://www.heungkukfire.co.kr/FRW/announce/goodsUseInfo.do",
+    "nhfire": "https://www.nhfire.co.kr/disclosure/product-disclosure/ins-product",
+    "hana": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct",
+    "linafire": "https://www.chubb.com/kr-kr/disclosure/product-disclosure.html",
+    "samsunglife": "https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M",
+    "hanwhalife": "https://www.hanwhalife.com/main/disclosure/goods/disclosurenotice/DF_GDDN000_P10000.do",
+    "kyobo": "https://www.kyobo.com/dgt/web/product-official/information",
+    "shinhan": "https://www.shinhanlife.co.kr/hp/cdhb0110.do",
+    "nhlife": "https://www.nhlife.co.kr/ho/on/HOON0004M00.nhl",
+    "tongyang": "https://pbano.myangel.co.kr/notice/product/WE_PA_AP_01_00_00.jsp",
+    "kblife": "https://www.kblife.co.kr/insurance-product/searchProduct05.do?productType=0",
+    "dblife": "https://www.idblife.com/notice/product/sale",
+    "hklife": "https://www.heungkuklife.co.kr/front/public/saleProduct.do?searchFlgSale=Y",
+    "abl": "https://www.abllife.co.kr/st/pban/prdtPban/whlPrdt/whlPrdt1/whlPrdt11?page=index",
+    "lina": "https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0",
+    "kdb": "https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P",
+    "metlife": "https://brand.metlife.co.kr/pn/mcvrgProd/retrieveMcvrgProdMain.do",
+    "imlife": "https://www.imlifeins.co.kr/BA/BA_A020.do",
+    "fubon": "https://www.fubonhyundai.com/#IP100000000000",
+    "chubb": "https://www.chubblife.co.kr/front/official/sale/listSale.do?searchCateCd=S1",
+}

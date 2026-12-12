@@ -29,7 +29,7 @@ import java.util.Map;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String START = "https://" + HOST + "/index.html";
-    static final int THEME = Color.parseColor("#00463c");
+    static final int THEME = Color.parseColor("#237a61");
     private WebView web;
 
     @Override

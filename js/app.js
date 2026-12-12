@@ -11,7 +11,26 @@ const LS = {
 const K = { seen: 'ins.seen.v1', local: 'ins.local.v1', ui: 'ins.ui.v1', base: 'ins.base.v1' };
 const IS_APP = /BoheomApp/.test(navigator.userAgent);
 const POLL_MS = 30000;
-const UI_DEFAULT = { qTerms: '', coTerms: '', fCat: '', fStatus: '', sTerms: 'company', qCases: '', coCases: '', fKind: '', fResult: '', fCaseCat: '', sCases: 'company' };
+const UI_DEFAULT = () => ({ qTerms: '', cos: [], fCat: '', fStatus: '', sTerms: 'company', qCases: '', fKind: '', fResult: '', fCaseCat: '', sCases: 'company', cmp: ['', '', ''] });
+const TABS = ['terms', 'compare', 'cases'];
+function loadUI() {
+  const u = Object.assign(UI_DEFAULT(), LS.get(K.ui, {}));
+  if (!Array.isArray(u.cos)) u.cos = [];
+  if (!u.cos.length && (u.coTerms || u.coCases)) u.cos = [u.coTerms || u.coCases];   // 이전 버전(보험사 하나만 선택) 설정 옮기기
+  delete u.coTerms; delete u.coCases;
+  u.cmp = [0, 1, 2].map(i => (Array.isArray(u.cmp) && typeof u.cmp[i] === 'string') ? u.cmp[i] : '');
+  return u;
+}
+
+/* ---------- 화면 틀: PC는 갤럭시 Z 폴드5 펼친 화면 비율 그대로 확대·축소 ---------- */
+const FRAME = { w: 768, h: 922 };   // 1812×2176 px 화면의 웹 기준 크기
+function fitFrame() {
+  const pc = !IS_APP && matchMedia('(hover:hover) and (pointer:fine)').matches && innerWidth >= 640;
+  const root = document.documentElement;
+  root.classList.toggle('pc', pc);
+  if (pc) root.style.setProperty('--z', Math.max(0.4, Math.min((innerHeight - 24) / FRAME.h, (innerWidth - 24) / FRAME.w)).toFixed(4));
+}
+fitFrame(); addEventListener('resize', fitFrame);
 
 const S = {
   companies: [], cmap: {}, rank: {}, sorted: [], meta: {},
@@ -20,7 +39,7 @@ const S = {
   local: Object.assign({ products: {}, cases: {} }, LS.get(K.local, {})),
   seen: LS.get(K.seen, null), diff: { added: [], changed: [] }, caseDiff: { added: [], changed: [] },
   live: null, tab: 'terms', today: C.todayStr(), base: LS.get(K.base, ''), baseFailed: false,
-  ui: Object.assign({}, UI_DEFAULT, LS.get(K.ui, {}))
+  ui: loadUI(), cpOpen: false
 };
 const caseKeyList = list => list.map(c => ({ id: c.id, version: c.result, updatedAt: c.updatedAt || c.date }));
 const saveUI = () => LS.set(K.ui, S.ui);
@@ -99,6 +118,14 @@ function renderKpis() {
     $('#kpis').innerHTML = kpi(S.products.length, '등록 상품') + kpi(new Set(S.products.map(p => p.company)).size, '보험사')
       + kpi(f.filter(x => x.isNew).length, '신규 상품 (30일)', true) + kpi(f.filter(x => x.isChanged).length, '약관 변경 (30일)', true)
       + kpi(S.products.filter(p => p.status === '판매중지').length, '판매중지');
+  } else if (S.tab === 'compare') {
+    const list = cmpProducts();
+    const refs = new Set(list.flatMap(p => [p.id]));
+    const rel = S.cases.filter(c => refs.has(c.relatedProduct)).length;
+    const kw = C.compareKeywords(list, 999);
+    $('#kpis').innerHTML = kpi(`${list.length}/3`, '비교 중인 상품', true) + kpi(new Set(list.map(p => p.company)).size, '보험사')
+      + kpi(list.length > 1 ? kw.filter(k => k.n === list.length).length : '-', '공통 보장 키워드') + kpi(rel, '관련 판례·사례')
+      + kpi(S.products.filter(p => p.company !== 'common' && coOk(p.company)).length, '비교 가능 상품');
   } else {
     const y = S.cases.filter(c => caseAge(c) <= 365);
     const paid = y.filter(c => c.result === '지급' || c.result === '일부지급').length;
@@ -113,11 +140,22 @@ function renderBanner() {
   const parts = [a && `신규 상품 ${a}건`, c && `약관 변경 ${c}건`, k && `사례·판례 ${k}건`].filter(Boolean).join(' · ');
   $('#banner').innerHTML = `<div class="banner"><p>지난 확인 이후 업데이트: ${esc(parts)}</p><button type="button" id="bnView">업데이트만 보기</button><button type="button" id="bnOk">확인 완료</button></div>`;
 }
-function chips(el, key, list) {
+/* ---------- 보험사 선택 (모든 탭 공통, 여러 곳 선택 가능) ---------- */
+const coOk = id => !S.ui.cos.length || S.ui.cos.includes(id);
+function renderCoPick() {
+  const list = S.tab === 'cases' ? filteredCases(true) : S.tab === 'compare' ? S.products.filter(p => p.company !== 'common') : filteredProducts(true);
+  const unit = S.tab === 'cases' ? '건' : '개';
   const counts = {}; list.forEach(x => counts[x.company] = (counts[x.company] || 0) + 1);
-  const cur = S.ui[key];
-  el.innerHTML = `<button type="button" data-co="" aria-pressed="${!cur}">전체<small>${list.length}</small></button>`
-    + S.sorted.filter(c => counts[c.id]).map(c => `<button type="button" data-co="${esc(c.id)}" aria-pressed="${cur === c.id}">${esc(c.name)}<small>${counts[c.id]}</small></button>`).join('');
+  const cos = S.ui.cos.filter(id => S.cmap[id]);
+  const names = cos.map(coName);
+  const summary = !cos.length ? `전체 보험사 (${S.companies.filter(c => c.id !== 'common').length}개사)` : names.length <= 3 ? names.join(' · ') : `${names.slice(0, 2).join(' · ')} 외 ${names.length - 2}곳`;
+  const btn = c => `<button type="button" data-cot="${esc(c.id)}" aria-pressed="${cos.includes(c.id)}"${S.tab === 'compare' && c.id === 'common' ? ' disabled' : ''}><span>${esc(c.name)}</span><small>${counts[c.id] || 0}${unit}</small></button>`;
+  const groups = [['손해보험', S.sorted.filter(c => c.type === '손해보험')], ['생명보험', S.sorted.filter(c => c.type === '생명보험')], ['공통 (법령·표준약관·익명 사례)', S.sorted.filter(c => c.id === 'common')]];
+  $('#coPick').innerHTML = `<button type="button" class="cp-head" id="cpToggle" aria-expanded="${S.cpOpen}" aria-controls="cpBody"><span class="lb">보험사 선택</span><span class="sel">${esc(summary)}</span><span class="tg">${S.cpOpen ? '닫기' : '고르기'}</span></button>`
+    + (cos.length && !S.cpOpen ? `<div class="cp-sel">${cos.map(id => `<button type="button" data-cot="${esc(id)}" aria-label="${esc(coName(id))} 선택 해제">${esc(coName(id))}<span aria-hidden="true">×</span></button>`).join('')}<button type="button" data-cosel="none" style="background:transparent;color:var(--muted);border-color:var(--line)">전체 보기</button></div>` : '')
+    + (S.cpOpen ? `<div class="cp-body" id="cpBody"><div class="cp-acts"><button type="button" data-cosel="none"${cos.length ? '' : ' aria-pressed="true"'}>전체 보험사</button><button type="button" data-cosel="손해보험">손해보험사만</button><button type="button" data-cosel="생명보험">생명보험사만</button></div>
+      ${groups.map(([t, cs]) => cs.length ? `<h4>${esc(t)}</h4><div class="cp-grid" role="group" aria-label="${esc(t)}">${cs.map(btn).join('')}</div>` : '').join('')}
+      <button type="button" class="primary cp-done" id="cpDone">선택 완료 · ${cos.length ? `${cos.length}곳` : '전체'} 보기</button></div>` : '');
 }
 function fillSelect(el, label, values, cur) {
   el.innerHTML = `<option value="">${esc(label)}</option>` + values.map(v => `<option${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
@@ -151,13 +189,14 @@ function statusOk(p) {
 }
 function filteredProducts(ignoreCompany) {
   const u = S.ui;
-  return S.products.filter(p => (ignoreCompany || !u.coTerms || p.company === u.coTerms) && (!u.fCat || p.category === u.fCat) && statusOk(p) && C.matches(C.productText(p, S.cmap), u.qTerms));
+  return S.products.filter(p => (ignoreCompany || coOk(p.company)) && (!u.fCat || p.category === u.fCat) && statusOk(p) && C.matches(C.productText(p, S.cmap), u.qTerms));
 }
 function productCard(p) {
   const q = S.ui.qTerms, h = s => C.highlight(s, q);
   const snip = q ? C.snippet([...(p.coverages || []).map(c => `${c.name}: ${c.trigger} (${c.amount})`), ...(p.clauses || []).map(c => `${c.no} – ${c.text}`), ...(p.exclusions || []).map(x => `면책: ${x}`), ...(p.history || []).map(x => `개정: ${x.summary}`)], q) : '';
   const last = (p.history || [])[0];
-  return cardWrap(`<div class="badges">${productBadges(p)}</div><h3>${h(p.name)}</h3>
+  const inCmp = S.ui.cmp.includes(p.id);
+  return cardWrap(`${p.company !== 'common' ? `<button type="button" class="cmp-tg" data-cmp-tg="${esc(p.id)}" aria-pressed="${inCmp}" aria-label="${esc(p.name)} ${inCmp ? '비교에서 빼기' : '비교에 담기'}">${inCmp ? '비교 ✓' : '+ 비교'}</button>` : ''}<div class="badges">${productBadges(p)}</div><h3>${h(p.name)}</h3>
     <div class="meta">${esc(coName(p.company))}${p.version ? ` · v${esc(p.version)}` : ''}${p.updatedAt ? ` · ${esc(p.dateLabel || '최종 개정')} ${esc(p.updatedAt)}` : ''}</div>
     <p class="cov">${((p.coverages || []).length ? p.coverages : (p.clauses || []).map(c => ({ name: c.no }))).slice(0, 4).map(c => h(c.name)).join(' · ')}</p>
     ${snip ? `<p class="snip">${h(snip)}</p>` : ''}
@@ -166,7 +205,6 @@ function productCard(p) {
 function renderTerms() {
   const u = S.ui;
   if (u.fStatus === 'since' && !S.diff.added.length && !S.diff.changed.length) u.fStatus = '';
-  chips($('#chipsTerms'), 'coTerms', filteredProducts(true));
   fillSelect($('#fCat'), '전체 분류', uniq(S.products.map(p => p.category)), u.fCat);
   if (!$('#fStatus option[value=since]') && (S.diff.added.length || S.diff.changed.length)) $('#fStatus').insertAdjacentHTML('beforeend', '<option value="since">지난 확인 이후 업데이트</option>');
   $('#fStatus').value = u.fStatus; $('#sTerms').value = u.sTerms;
@@ -181,7 +219,7 @@ const RES_CLASS = { 지급: 1, 일부지급: 2, 부지급: 3 };
 const resLabel = r => `<span class="res"><span class="dot d${RES_CLASS[r] || 1}"></span>${esc(r || '-')}</span>`;
 function filteredCases(ignoreCompany) {
   const u = S.ui;
-  return S.cases.filter(c => (ignoreCompany || !u.coCases || c.company === u.coCases) && (!u.fKind || c.kind === u.fKind) && (!u.fResult || c.result === u.fResult) && (!u.fCaseCat || c.category === u.fCaseCat) && C.matches(C.caseText(c, S.cmap), u.qCases));
+  return S.cases.filter(c => (ignoreCompany || coOk(c.company)) && (!u.fKind || c.kind === u.fKind) && (!u.fResult || c.result === u.fResult) && (!u.fCaseCat || c.category === u.fCaseCat) && C.matches(C.caseText(c, S.cmap), u.qCases));
 }
 function caseCard(c) {
   const q = S.ui.qCases, h = s => C.highlight(s, q);
@@ -208,7 +246,6 @@ function renderChart(list, scope) {
 }
 function renderCases() {
   const u = S.ui;
-  chips($('#chipsCases'), 'coCases', filteredCases(true));
   fillSelect($('#fCaseCat'), '전체 분류', uniq(S.cases.map(c => c.category)), u.fCaseCat);
   $('#fKind').value = u.fKind; $('#fResult').value = u.fResult; $('#sCases').value = u.sCases;
   const all = C.sortCases(filteredCases(), u.sCases, S.rank);
@@ -226,12 +263,80 @@ function renderCases() {
   $('#listCases').innerHTML = head + body + more;
 }
 
+/* ---------- 상품 비교 탭 ---------- */
+const cmpProducts = () => S.ui.cmp.map(id => S.products.find(p => p.id === id)).filter(Boolean);
+function cmpToggle(id) {
+  const u = S.ui, i = u.cmp.indexOf(id);
+  if (i >= 0) { u.cmp[i] = ''; saveUI(); return false; }
+  const j = u.cmp.indexOf('');
+  if (j < 0) { toast('비교는 3개까지 담을 수 있습니다. 상품 비교 탭에서 하나를 빼 주세요.'); return null; }
+  u.cmp[j] = id; saveUI(); return true;
+}
+function renderSlots() {
+  S.cmpCo ||= ['', '', ''];
+  const cos = S.sorted.filter(c => c.id !== 'common' && S.products.some(p => p.company === c.id));
+  $('#cmpSlots').innerHTML = [0, 1, 2].map(i => {
+    const pid = S.ui.cmp[i], p = S.products.find(x => x.id === pid);
+    const co = p ? p.company : S.cmpCo[i];
+    const coList = cos.filter(c => coOk(c.id) || c.id === co);
+    const prods = co ? C.sortProducts(S.products.filter(x => x.company === co), 'name', S.rank, S.today) : [];
+    return `<div class="slot${p ? ' on' : ''}"><b>상품 ${i + 1}</b>
+      <select data-slot-co="${i}" aria-label="상품 ${i + 1} 보험사"><option value="">보험사 고르기</option>${coList.map(c => `<option value="${esc(c.id)}"${c.id === co ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+      <select data-slot="${i}" aria-label="상품 ${i + 1} 상품"${co ? '' : ' disabled'}><option value="">${co ? '상품 고르기' : '보험사를 먼저 고르세요'}</option>${prods.map(x => `<option value="${esc(x.id)}"${x.id === pid ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>`;
+  }).join('');
+}
+function renderCompare() {
+  renderSlots();
+  const fams = C.compareFamilies(S.products);
+  $('#cmpQuick').innerHTML = `<option value="">보험 종류로 빠르게 비교 (3개 자동 채우기)</option>` + fams.map(f => `<option value="${esc(f.family)}">${esc(f.family)} · ${f.companies}개사 ${f.products}개 상품</option>`).join('');
+  const list = cmpProducts();
+  if (!list.length) {
+    $('#cmpOut').innerHTML = `<div class="cmp-empty"><b>비교할 상품을 고르세요. 최대 3개까지 나란히 비교합니다.</b><ol><li>위 칸에서 보험사와 상품을 고르거나</li><li>보험 종류(예: 건강보험, 종신보험)를 고르면 서로 다른 보험사 상품 3개를 자동으로 채웁니다.</li><li>약관 탭 상품 카드의 <b>+ 비교</b> 버튼으로도 담을 수 있습니다.</li></ol></div>`;
+    return;
+  }
+  const NA = '<span class="na">공개 자료에 없음</span>';
+  let hidden = 0;
+  const row = (label, fn) => { const cells = list.map(fn); if (cells.every(x => !x)) { hidden++; return ''; } return `<tr><th scope="row">${esc(label)}</th>${cells.map(x => `<td>${x || NA}</td>`).join('')}</tr>`; };
+  const sec = t => `<tr class="sec"><th colspan="${list.length + 1}" scope="colgroup">${esc(t)}</th></tr>`;
+  const ul = a => a.length ? `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+  const relOf = p => S.cases.filter(c => c.relatedProduct === p.id);
+  const flagTxt = p => { const f = C.flags(p, S.today, S.diff); return f.isNew ? ' · NEW (30일 내 출시)' : f.isChanged ? ' · 30일 내 변경' : ''; };
+  const kw = C.compareKeywords(list);
+  const body = sec('기본 정보')
+    + row('보험사', p => `${esc(coName(p.company))}<br><span class="amt">${esc(S.cmap[p.company]?.type || '')}</span>`)
+    + row('보험 종류', p => esc(p.category))
+    + row('판매 상태', p => esc(p.status) + esc(flagTxt(p)))
+    + row('출시·발표', p => p.launchDate ? `${esc(p.launchDate)}<br><span class="amt">${esc(p.dateLabel || '출시')}</span>` : '')
+    + row('최종 개정', p => p.updatedAt && p.updatedAt !== p.launchDate ? esc(p.updatedAt) : '')
+    + row('가입나이', p => esc(p.joinAge)) + row('보험기간', p => esc(p.period)) + row('납입기간', p => esc(p.payPeriod))
+    + sec('보장 내용')
+    + row('주요 보장·특징', p => ul((p.coverages || []).map(c => `<b>${esc(c.name)}</b>${c.amount ? ` <span class="amt">${esc(c.amount)}</span>` : ''}`)))
+    + row('보장 수', p => (p.coverages || []).length ? `${p.coverages.length}개 항목` : '')
+    + row('보상하지 않는 사항', p => ul((p.exclusions || []).map(esc)))
+    + sec('약관·판례')
+    + row('약관 주요 조항', p => ul((p.clauses || []).map(c => esc(c.no))))
+    + row('적용 법령·표준약관', p => ul((p.standards || []).map(id => S.products.find(x => x.id === id)).filter(Boolean).map(x => `<a href="#" data-open-p="${esc(x.id)}">${esc(x.name)}</a>`)))
+    + row('관련 판례·사례', p => { const r = relOf(p); return r.length ? `${r.length}건<ul>${r.map(c => `<li><a href="#" data-open-c="${esc(c.id)}">${esc(c.title)}</a> <span class="amt">${esc(c.result)}</span></li>`).join('')}</ul>` : ''; })
+    + row('약관 원문', p => { const co = S.cmap[p.company] || {}; return co.pubCo || co.pub ? `<a class="terms-go" href="${esc(co.pubCo || co.pub)}" target="_blank" rel="noopener" data-copy="${esc(p.name)}">약관 보기</a>` : ''; })
+    + row('출처', p => p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">출처 기사</a>` : '')
+    + (list.length > 1 && kw.length ? sec(`보장 키워드 비교 (✓ 있음 · — 없음 · 공통 ${kw.filter(k => k.n === list.length).length}개)`)
+      + kw.map(k => `<tr${k.n === list.length ? ' class="common"' : ''}><th scope="row">${esc(k.tag)}</th>${k.has.map(h => h ? '<td class="y">✓</td>' : '<td class="na">—</td>').join('')}</tr>`).join('') : '');
+  const head = `<thead><tr><th scope="col">항목</th>${list.map(p => `<th scope="col"><span class="co">${esc(coName(p.company))}</span><button type="button" class="pn" data-open-p="${esc(p.id)}">${esc(p.name)}</button><br><button type="button" class="rm" data-cmp-rm="${esc(p.id)}" aria-label="${esc(p.name)} 비교에서 빼기">빼기 ×</button></th>`).join('')}</tr></thead>`;
+  const fam = C.catFamily(list[0].category);
+  const sugg = list.length < 3 ? S.products.filter(p => p.company !== 'common' && !S.ui.cmp.includes(p.id) && C.catFamily(p.category) === fam)
+    .sort((a, b) => (coOk(b.company) ? 1 : 0) - (coOk(a.company) ? 1 : 0) || (list.some(x => x.company === a.company) ? 1 : 0) - (list.some(x => x.company === b.company) ? 1 : 0) || String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(0, 6) : [];
+  $('#cmpOut').innerHTML = `<div class="cmp-wrap"><table class="cmp"><colgroup><col class="k">${list.map(() => '<col>').join('')}</colgroup>${head}<tbody>${body}</tbody></table></div>
+    <p class="cmp-note">보험사 출시 발표·보도 기준 요약입니다. ${hidden ? `세 상품 모두 자료가 없는 항목 ${hidden}개는 숨겼습니다. ` : ''}가입 조건, 보장금액, 면책은 <b>약관 보기</b>로 원문을 확인하세요. 키워드는 상품마다 정리한 검색 태그 기준입니다.</p>
+    ${sugg.length ? `<div class="sugg"><h3>같은 종류(${esc(fam)}) 상품 더 담기</h3><div class="rel">${sugg.map(p => `<button type="button" data-cmp-add="${esc(p.id)}">+ ${esc(coName(p.company))} · ${esc(p.name)}</button>`).join('')}</div></div>` : ''}`;
+}
+
 function render() {
   if (!S.loaded) return;
-  renderSync(); renderKpis(); renderBanner();
-  for (const v of ['terms', 'cases']) $(`#view-${v}`).hidden = S.tab !== v;
+  renderSync(); renderKpis(); renderBanner(); renderCoPick();
+  for (const v of TABS) $(`#view-${v}`).hidden = S.tab !== v;
   document.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab === S.tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (S.tab === 'terms') renderTerms(); else renderCases();
+  const n = cmpProducts().length; $('#cmpBadge').hidden = !n; $('#cmpBadge').textContent = n;
+  if (S.tab === 'terms') renderTerms(); else if (S.tab === 'compare') renderCompare(); else renderCases();
 }
 
 /* ---------- 상세 대화상자 ---------- */
@@ -265,7 +370,7 @@ function showProduct(id) {
     <div class="rel">${rel.map(c => `<button type="button" data-open-c="${esc(c.id)}">${esc(coName(c.company))} · ${esc(c.title)} — ${esc(c.result)}</button>`).join('') || '<p class="sub">연결된 판례가 없습니다.</p>'}</div>
     <p class="sub" style="margin-top:16px">${p.company === 'common' ? '법령·표준약관 요약입니다. 정확한 문언은 법령 원문을 확인하세요.' : '보험사 출시 발표·보도 내용 기준 요약입니다. 보장금액, 면책, 감액 조건은 약관 원문을 확인하세요.'}</p>
     ${p.company !== 'common' && (co.pubCo || co.pub) ? `<p class="terms-tip">약관 보기를 누르면 상품명 <b>${esc(p.name)}</b>이(가) 복사되고 ${esc(co.name)} 상품공시실이 열립니다. 공시실 검색창에 붙여넣기만 하면 약관 PDF를 찾을 수 있습니다.</p>` : ''}
-    <div class="acts">${termsLink(p, co)}${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">${p.company === 'common' ? '원문 보기' : '출처 기사'}</a>` : ''}${co.site ? `<a href="${esc(co.site)}" target="_blank" rel="noopener">${esc(co.name)} 홈페이지</a>` : ''}<button type="button" data-edit-p="${esc(p.id)}">약관 수정·개정 등록</button></div>
+    <div class="acts">${termsLink(p, co)}${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener">${p.company === 'common' ? '원문 보기' : '출처 기사'}</a>` : ''}${co.site ? `<a href="${esc(co.site)}" target="_blank" rel="noopener">${esc(co.name)} 홈페이지</a>` : ''}${p.company !== 'common' ? `<button type="button" data-cmp-tg="${esc(p.id)}" aria-pressed="${S.ui.cmp.includes(p.id)}">${S.ui.cmp.includes(p.id) ? '비교에 담김 ✓' : '비교에 담기'}</button>` : ''}<button type="button" data-edit-p="${esc(p.id)}">약관 수정·개정 등록</button></div>
   </div>`);
 }
 function showCase(id) {
@@ -290,7 +395,7 @@ const dl = (id, vals) => `<datalist id="${id}">${vals.map(v => `<option value="$
 
 function editProduct(id) {
   const p = S.products.find(x => x.id === id);
-  const isNew = !p, v = p || { company: S.ui.coTerms || S.sorted[0]?.id, status: '판매중', launchDate: S.today, version: '1.0', coverages: [], exclusions: [], clauses: [], tags: [] };
+  const isNew = !p, v = p || { company: S.ui.cos[0] || S.sorted[0]?.id, status: '판매중', launchDate: S.today, version: '1.0', coverages: [], exclusions: [], clauses: [], tags: [] };
   openDlg(head(isNew ? '신규 상품 등록' : `${esc(coName(v.company))}${v.version ? ` · v${esc(v.version)} → v${esc(C.bumpVersion(v.version))}` : ' · 개정 등록'}`, isNew ? '보험상품 약관 등록' : esc(v.name)) + `<div class="db"><form class="ed" id="fP">
     <div class="two"><label>보험사<select id="eCo">${coOptions(v.company)}</select></label>
     <label>분류<input id="eCat" list="cats" value="${esc(v.category || '')}" required></label></div>
@@ -329,7 +434,7 @@ function editProduct(id) {
 
 function editCase(id) {
   const c = S.cases.find(x => x.id === id);
-  const isNew = !c, v = c || { company: S.ui.coCases || S.sorted[0]?.id, kind: '보상사례', result: '지급', date: S.today, points: [], tags: [] };
+  const isNew = !c, v = c || { company: S.ui.cos[0] || S.sorted[0]?.id, kind: '보상사례', result: '지급', date: S.today, points: [], tags: [] };
   const prodOpts = `<option value="">(없음)</option>` + C.sortProducts(S.products, 'company', S.rank, S.today).map(p => `<option value="${esc(p.id)}"${p.id === v.relatedProduct ? ' selected' : ''}>${esc(coName(p.company))} · ${esc(p.name)}</option>`).join('');
   openDlg(head(isNew ? '신규 사례 등록' : esc(coName(v.company)), isNew ? '보상 사례·판례 등록' : esc(v.title)) + `<div class="db"><form class="ed" id="fC">
     <div class="two"><label>보험사<select id="eCo">${coOptions(v.company)}</select></label><label>구분<select id="eKind">${opts(['보상사례', '분쟁조정', '판례'], v.kind)}</select></label></div>
@@ -447,7 +552,7 @@ async function check(manual) {
 }
 
 /* ---------- 이벤트 ---------- */
-function setTab(t) { S.tab = t === 'cases' ? 'cases' : 'terms'; render(); }
+function setTab(t) { const n = TABS.includes(t) ? t : 'terms'; if (n !== S.tab) $('#scroller').scrollTop = 0; S.tab = n; render(); }
 const onHash = () => setTab(location.hash.replace('#', ''));
 window.addEventListener('hashchange', onHash);
 
@@ -462,9 +567,17 @@ for (const [sel, key] of [['#fCat', 'fCat'], ['#fStatus', 'fStatus'], ['#sTerms'
 document.addEventListener('click', async e => {
   const cp = e.target.closest('a[data-copy]');
   if (cp) { copyText(cp.dataset.copy).then(ok => toast(ok ? `상품명 복사됨: ${cp.dataset.copy} — 공시실 검색창에 붙여넣으세요` : `공시실에서 '${cp.dataset.copy}'을(를) 검색하세요`)); return; }
-  const t = e.target.closest('button,[data-p],[data-c]'); if (!t) return;
+  const t = e.target.closest('button,[data-p],[data-c],a[data-open-p],a[data-open-c]'); if (!t) return;
+  if (t.tagName === 'A') e.preventDefault();
   const d = t.dataset;
-  if (d.co !== undefined) { S.ui[t.closest('#chipsTerms') ? 'coTerms' : 'coCases'] = d.co; saveUI(); render(); return; }
+  if (d.cot) { const c = S.ui.cos, i = c.indexOf(d.cot); if (i >= 0) c.splice(i, 1); else c.push(d.cot); saveUI(); render(); return; }
+  if (d.cosel) { S.ui.cos = d.cosel === 'none' ? [] : S.sorted.filter(c => c.type === d.cosel).map(c => c.id); saveUI(); render(); return; }
+  if (d.cmpTg || d.cmpAdd) {
+    const id = d.cmpTg || d.cmpAdd, r = cmpToggle(id); if (r === null) return;
+    if (t.closest('dialog')) { t.setAttribute('aria-pressed', r); t.textContent = r ? '비교에 담김 ✓' : '비교에 담기'; }
+    render(); toast(r ? `비교에 담았습니다 (${cmpProducts().length}/3) · 상품 비교 탭에서 확인` : '비교에서 뺐습니다'); return;
+  }
+  if (d.cmpRm) { const i = S.ui.cmp.indexOf(d.cmpRm); if (i >= 0) { S.ui.cmp[i] = ''; S.cmpCo && (S.cmpCo[i] = ''); } saveUI(); render(); return; }
   if (d.more !== undefined) { const top = Number(d.more) === 0; S.caseTier = Number(d.more); render(); if (top) $('#countCases').scrollIntoView({ block: 'start' }); return; }
   if (d.p) return showProduct(d.p);
   if (d.c) return showCase(d.c);
@@ -484,11 +597,14 @@ document.addEventListener('click', async e => {
   if (d.dl) return download(d.dl === 'products' ? 'terms.json' : 'cases.json', exportJSON(d.dl));
   switch (t.id) {
     case 'btnRefresh': return check(true);
+    case 'cpToggle': S.cpOpen = !S.cpOpen; render(); return;
+    case 'cpDone': S.cpOpen = false; render(); $('#coPick').scrollIntoView({ block: 'start' }); return;
+    case 'cmpClear': S.ui.cmp = ['', '', '']; S.cmpCo = ['', '', '']; saveUI(); render(); return toast('비교를 비웠습니다');
     case 'btnData': return showData();
     case 'btnAddProduct': return editProduct(null);
     case 'btnAddCase': return editCase(null);
     case 'bnOk': markSeen(); if (S.ui.fStatus === 'since') S.ui.fStatus = ''; $('#fStatus option[value=since]')?.remove(); saveUI(); render(); return toast('확인 완료');
-    case 'bnView': S.tab = 'terms'; S.ui.fStatus = 'since'; S.ui.coTerms = ''; S.ui.qTerms = ''; $('#qTerms').value = ''; saveUI(); history.replaceState(null, '', '#terms'); render(); return;
+    case 'bnView': S.tab = 'terms'; S.ui.fStatus = 'since'; S.ui.cos = []; S.ui.qTerms = ''; $('#qTerms').value = ''; saveUI(); history.replaceState(null, '', '#terms'); render(); return;
     case 'resetLocal': S.local = { products: {}, cases: {} }; LS.del(K.local); remerge(); render(); closeDlg(); return toast('이 기기 수정 내용을 지웠습니다');
     case 'resetSeen': markSeen(); render(); closeDlg(); return toast('현재 상태를 기준으로 저장했습니다');
     case 'saveBase': case 'clearBase': {
@@ -498,6 +614,27 @@ document.addEventListener('click', async e => {
       await check(false);
       return toast(!v ? '연결을 해제했습니다' : S.server ? '동기화 서버에 연결했습니다' : '서버에 연결하지 못해 내장 데이터를 씁니다');
     }
+  }
+});
+document.addEventListener('change', e => {
+  const el = e.target, d = el.dataset || {};
+  if (d.slotCo !== undefined) {
+    const i = +d.slotCo; S.cmpCo ||= ['', '', '']; S.cmpCo[i] = el.value;
+    const cur = S.products.find(p => p.id === S.ui.cmp[i]);
+    if (cur && cur.company !== el.value) S.ui.cmp[i] = '';
+    const only = S.products.filter(p => p.company === el.value);
+    if (el.value && only.length === 1 && !S.ui.cmp.includes(only[0].id)) S.ui.cmp[i] = only[0].id;
+    saveUI(); render(); return;
+  }
+  if (d.slot !== undefined) {
+    const i = +d.slot, v = el.value;
+    S.ui.cmp = S.ui.cmp.map((x, j) => j !== i && x === v ? '' : x); S.ui.cmp[i] = v;
+    saveUI(); render(); return;
+  }
+  if (el.id === 'cmpQuick' && el.value) {
+    const fam = el.value, ids = C.pickCompare(S.products, fam, S.ui.cos, S.rank);
+    S.ui.cmp = [0, 1, 2].map(i => ids[i] || ''); S.cmpCo = ['', '', ''];
+    saveUI(); render(); toast(`${fam} ${ids.length}개 상품을 비교합니다`);
   }
 });
 document.addEventListener('keydown', e => {
@@ -516,8 +653,8 @@ window.addEventListener('storage', e => { if (e.key === K.local) { S.local = Obj
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.loaded) check(false); });
 setInterval(() => { if (document.visibilityState === 'visible' && S.loaded) check(false); }, POLL_MS);
 
-// 안드로이드 앱 뒤로가기: 대화상자 → 약관 탭 → 앱 종료
-window.__appBack = () => { if (dlg.open) { closeDlg(); return true; } if (S.tab !== 'terms') { location.hash = '#terms'; return true; } return false; };
+// 안드로이드 앱 뒤로가기: 대화상자 → 보험사 선택 닫기 → 약관 탭 → 앱 종료
+window.__appBack = () => { if (dlg.open) { closeDlg(); return true; } if (S.cpOpen) { S.cpOpen = false; render(); return true; } if (S.tab !== 'terms') { location.hash = '#terms'; return true; } return false; };
 
 // PWA 서비스 워커 (https 또는 localhost에서만)
 if (!IS_APP && 'serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
@@ -525,7 +662,7 @@ if (!IS_APP && 'serviceWorker' in navigator && (location.protocol === 'https:' |
 }
 
 (async () => {
-  S.tab = location.hash === '#cases' ? 'cases' : 'terms';
+  S.tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'terms';
   try {
     S.server = await detectServer();
     await load(true);

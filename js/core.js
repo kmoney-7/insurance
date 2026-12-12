@@ -125,6 +125,29 @@
     return errs;
   };
 
-  const Core = { RECENT_DAYS, RESULTS, esc, norm, terms, parseDay, todayStr, daysAgo, isRecent, companyRank, productText, caseText, matches, snippet, highlight, snapshot, diffSnapshot, flags, sortProducts, sortCases, groupBy, mergeLocal, resultStats, bumpVersion, slug, parseRows, rowsText, validate };
+  // 상품 비교: 보험 종류(괄호 속 세부 구분을 뺀 분류)
+  const catFamily = cat => String(cat || '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim() || '기타';
+  // 종류별 빠른 비교 후보: 서로 다른 보험사 상품, 선택한 보험사 → 최근 개정순
+  const pickCompare = (products, family, cos = [], rank = {}, n = 3) => {
+    const pool = products.filter(p => p.company !== 'common' && catFamily(p.category) === family)
+      .sort((a, b) => (cos.includes(b.company) ? 1 : 0) - (cos.includes(a.company) ? 1 : 0) || String(b.updatedAt).localeCompare(String(a.updatedAt)) || (rank[a.company] ?? 99) - (rank[b.company] ?? 99));
+    const out = [], used = new Set();
+    for (const p of pool) { if (out.length >= n) break; if (!used.has(p.company)) { used.add(p.company); out.push(p.id); } }
+    for (const p of pool) { if (out.length >= n) break; if (!out.includes(p.id)) out.push(p.id); }
+    return out;
+  };
+  // 비교 가능한 종류 목록: 2개 이상 보험사가 있는 종류
+  const compareFamilies = products => {
+    const m = {}; for (const p of products) if (p.company !== 'common') { const f = catFamily(p.category); (m[f] ||= new Set()).add(p.company); }
+    return Object.entries(m).filter(([, s]) => s.size >= 2).map(([f, s]) => ({ family: f, companies: s.size, products: products.filter(p => p.company !== 'common' && catFamily(p.category) === f).length })).sort((a, b) => b.products - a.products || a.family.localeCompare(b.family, 'ko'));
+  };
+  // 보장 키워드 표: 상품 태그를 모아 상품마다 있는지 표시 (공통 → 많이 겹치는 순)
+  const compareKeywords = (products, max = 24) => {
+    const keys = new Map();
+    products.forEach((p, i) => (p.tags || []).forEach(t => { const k = norm(t); if (!k) return; if (!keys.has(k)) keys.set(k, { tag: t, has: products.map(() => false) }); keys.get(k).has[i] = true; }));
+    return [...keys.values()].map(x => ({ ...x, n: x.has.filter(Boolean).length })).sort((a, b) => b.n - a.n || a.tag.localeCompare(b.tag, 'ko')).slice(0, max);
+  };
+
+  const Core = { RECENT_DAYS, RESULTS, esc, catFamily, pickCompare, compareFamilies, compareKeywords, norm, terms, parseDay, todayStr, daysAgo, isRecent, companyRank, productText, caseText, matches, snippet, highlight, snapshot, diffSnapshot, flags, sortProducts, sortCases, groupBy, mergeLocal, resultStats, bumpVersion, slug, parseRows, rowsText, validate };
   if (typeof module === 'object' && module.exports) module.exports = Core; else root.Core = Core;
 })(typeof self !== 'undefined' ? self : this);

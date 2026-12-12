@@ -73,4 +73,20 @@ ok('버전 증가·편집 줄 변환', () => {
 });
 ok('결과 통계', () => { const s = C.resultStats(cases, rank); assert.strictEqual(s[0].company, 'hyundai'); assert.strictEqual(s.reduce((a, x) => a + x.total, 0), cases.length); });
 
+console.log('상품 비교');
+ok('보험 종류: 괄호 속 세부 구분 제거', () => { assert.strictEqual(C.catFamily('건강보험(암·치매)'), '건강보험'); assert.strictEqual(C.catFamily('간편(유병자)보험'), '간편보험'); assert.strictEqual(C.catFamily(''), '기타'); });
+ok('빠른 비교 종류: 2개사 이상, 공통(법령) 제외', () => { const f = C.compareFamilies(products); assert(f.length >= 5, f.length); assert(f.every(x => x.companies >= 2)); assert(f.some(x => x.family === '건강보험') && f.some(x => x.family === '종신보험')); });
+ok('빠른 비교: 서로 다른 보험사 3개, 선택한 보험사 우선', () => {
+  const ids = C.pickCompare(products, '건강보험', [], rank); const ps = ids.map(id => products.find(p => p.id === id));
+  assert.strictEqual(ids.length, 3); assert.strictEqual(new Set(ps.map(p => p.company)).size, 3); assert(ps.every(p => C.catFamily(p.category) === '건강보험' && p.company !== 'common'));
+  const hd = products.filter(p => p.company === 'hyundai' && C.catFamily(p.category) === '건강보험');
+  if (hd.length) assert.strictEqual(products.find(p => p.id === C.pickCompare(products, '건강보험', ['hyundai'], rank)[0]).company, 'hyundai');
+});
+ok('보장 키워드 표: 공통 키워드가 위, 있음/없음 표시', () => {
+  const a = { tags: ['암', '치매', 'CDR'] }, b = { tags: ['암', '간병'] }, c = { tags: ['암', '치매'] };
+  const k = C.compareKeywords([a, b, c]);
+  assert.deepStrictEqual(k[0], { tag: '암', has: [true, true, true], n: 3 }); assert.strictEqual(k[1].tag, '치매'); assert.deepStrictEqual(k[1].has, [true, false, true]);
+  assert.strictEqual(k.length, 4);
+});
+
 console.log(`\n${pass}개 검증 통과 (상품 ${products.length}, 사례 ${cases.length}, 보험사 ${companies.length})`);

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>보험 분석</title>
-<meta name="claude:search" content="보험사별 상품 약관과 실제 보상 사례·판례를 검색하고 비교하는 보험 분석 대시보드입니다. 약관 탭에서 보험사별 상품의 보장과 특징, 적용 법령·표준약관, 이력을 보고, 판례 탭에서 보험사별 대법원 판례를 결과별로 찾아봅니다. 짙은 녹색 머리띠와 흰 카드 목록으로 된 모바일 설치형 웹앱(PWA) 형태입니다.">
-<meta name="theme-color" content="#00463c">
+<meta name="claude:search" content="보험사별 상품 약관과 실제 보상 사례·판례를 검색하고 비교하는 보험 분석 대시보드입니다. 보험사를 골라서 약관 탭에서 보험사별 상품의 보장과 특징, 적용 법령·표준약관, 이력을 보고, 판례 탭에서 보험사별 대법원 판례를 결과별로 찾아봅니다. 상품 비교 탭에서 상품 3개까지 보장을 나란히 비교합니다. 연한 녹색 머리띠와 흰 카드 목록으로 된 모바일 설치형 웹앱(PWA)이며 PC에서도 갤럭시 폴드5 펼친 화면 비율 그대로 보입니다.">
+<meta name="theme-color" content="#237a61">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="보험분석">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,32 +17,31 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<div id="app">
+<div id="scroller">
 <header id="top" class="band">
-  <div class="wrap hbar">
+  <div class="wrap">
     <div class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.6 5.1 13.6 12 15 6.9-1.4 12-7.4 12-15V7z" fill="#e6f5c8"/><path d="M10 16.5l4 4 8-9" fill="none" stroke="#00463c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><h1>보험 분석</h1><p id="sync" class="sync">데이터 불러오는 중…</p></div>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.6 5.1 13.6 12 15 6.9-1.4 12-7.4 12-15V7z" fill="#e6f5c8"/><path d="M10 16.5l4 4 8-9" fill="none" stroke="#237a61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>보험 분석</h1>
+      <div class="hact">
+        <button id="btnRefresh" class="mini" type="button" title="업데이트 확인">업데이트 확인</button>
+        <button id="btnData" class="mini" type="button" title="데이터 관리">데이터</button>
+      </div>
     </div>
-    <nav class="tabs" aria-label="메뉴">
-      <a href="#terms" data-tab="terms">보험상품 약관</a>
-      <a href="#cases" data-tab="cases">보상 사례·판례</a>
-    </nav>
-    <div class="hact">
-      <button id="btnRefresh" class="ghost" type="button" title="업데이트 확인">업데이트 확인</button>
-      <button id="btnData" class="ghost" type="button">데이터</button>
-    </div>
+    <p id="sync" class="sync">데이터 불러오는 중…</p>
+    <div id="kpis" class="kpis"></div>
   </div>
-  <div class="wrap"><div id="kpis" class="kpis"></div></div>
 </header>
 
 <main class="wrap">
   <p class="sample-note">공개 자료 요약입니다. 상품은 보험사 출시 발표·보도, 공통 항목은 법령·표준약관, 판례는 판결문·법률 보도를 근거로 했고 각 상세 화면에 출처가 있습니다. 보험금 판단은 약관 원문과 판결문으로 확인하세요.</p>
   <div id="banner"></div>
+  <div id="coPick" class="copick"></div>
 
   <section id="view-terms" class="view" hidden>
     <div class="tools">
       <div class="search"><input id="qTerms" type="search" placeholder="상품명, 담보, 약관 조항, 면책사항 검색 (예: 치매, 레켐비, 간병)" autocomplete="off" aria-label="약관 검색"></div>
-      <div id="chipsTerms" class="chips scroll" role="group" aria-label="보험사"></div>
       <div class="selects">
         <select id="fCat" aria-label="분류"></select>
         <select id="fStatus" aria-label="상태">
@@ -58,11 +57,21 @@
     <div id="listTerms"></div>
   </section>
 
+  <section id="view-compare" class="view" hidden>
+    <div class="tools">
+      <div id="cmpSlots" class="slots"></div>
+      <div class="selects">
+        <select id="cmpQuick" aria-label="보험 종류로 빠르게 비교"></select>
+        <button id="cmpClear" type="button">비교 비우기</button>
+      </div>
+    </div>
+    <div id="cmpOut"></div>
+  </section>
+
   <section id="view-cases" class="view" hidden>
     <div id="chart" class="chart"></div>
     <div class="tools">
       <div class="search"><input id="qCases" type="search" placeholder="사례 제목, 쟁점, 판단, 사건번호 검색 (예: 백내장, 고지의무)" autocomplete="off" aria-label="사례 검색"></div>
-      <div id="chipsCases" class="chips scroll" role="group" aria-label="보험사"></div>
       <div class="selects">
         <select id="fKind" aria-label="구분">
           <option value="">전체 구분</option><option>보상사례</option><option>분쟁조정</option><option>판례</option>
@@ -81,14 +90,17 @@
     <div id="listCases"></div>
   </section>
 </main>
+</div>
 
 <nav class="bottom" aria-label="메뉴">
   <a href="#terms" data-tab="terms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6 M9 12h8 M9 16h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>약관</a>
+  <a href="#compare" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v16H3z M14 4h7v16h-7z M5.5 9h2 M5.5 13h2 M16.5 9h2 M16.5 13h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>상품 비교<span id="cmpBadge" class="nb" hidden></span></a>
   <a href="#cases" data-tab="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18 M5 7h14 M3 15l3-8 3 8a3 3 0 0 1-6 0z M15 15l3-8 3 8a3 3 0 0 1-6 0z M8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>사례·판례</a>
 </nav>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
 
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
-<div id="toast" role="status" aria-live="polite"></div>
 <div id="tip" class="tip" hidden></div>
 
 <script src="js/core.js"></script>

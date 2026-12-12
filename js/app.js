@@ -154,7 +154,7 @@ function productCard(p) {
     <div class="meta">${esc(coName(p.company))}${p.version ? ` · v${esc(p.version)}` : ''}${p.updatedAt ? ` · ${esc(p.dateLabel || '최종 개정')} ${esc(p.updatedAt)}` : ''}</div>
     <p class="cov">${((p.coverages || []).length ? p.coverages : (p.clauses || []).map(c => ({ name: c.no }))).slice(0, 4).map(c => h(c.name)).join(' · ')}</p>
     ${snip ? `<p class="snip">${h(snip)}</p>` : ''}
-    ${last ? `<p class="last">${last.date ? esc(last.date) + ' · ' : ''}${h(last.summary)}</p>` : ''}`, `data-p="${esc(p.id)}"`, ((f) => f.isNew || f.isChanged ? 'is-upd' : '')(C.flags(p, S.today, S.diff)));
+    ${last ? `<p class="last">${last.date ? esc(last.date) + ' · ' : ''}${h(last.summary)}</p>` : ''}`, `data-p="${esc(p.id)}"`);
 }
 function renderTerms() {
   const u = S.ui;
@@ -165,7 +165,7 @@ function renderTerms() {
   $('#fStatus').value = u.fStatus; $('#sTerms').value = u.sTerms;
   const list = C.sortProducts(filteredProducts(), u.sTerms, S.rank, S.today);
   const nUpd = list.filter(p => { const f = C.flags(p, S.today, S.diff); return f.isNew || f.isChanged; }).length;
-  $('#countTerms').innerHTML = `${list.length}개 상품${u.qTerms ? ` · '${esc(u.qTerms)}' 검색 결과` : ''}${nUpd ? ` · 최근 30일 갱신 ${nUpd}개` : ''} <span class="legend-new"><i></i>최근 30일 갱신</span>`;
+  $('#countTerms').innerHTML = `${list.length}개 상품${u.qTerms ? ` · '${esc(u.qTerms)}' 검색 결과` : ''}${nUpd ? ` · 최근 30일 갱신 ${nUpd}개` : ''}`;
   $('#listTerms').innerHTML = renderGroups(list, u.sTerms, productCard, '개 상품');
 }
 

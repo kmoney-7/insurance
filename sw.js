@@ -1,5 +1,5 @@
 /* 보험 분석 PWA 서비스 워커: 앱 화면은 오프라인 캐시, 데이터는 항상 최신 우선 */
-const CACHE = 'ins-app-v1';
+const CACHE = 'ins-app-v2';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/core.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'data/companies.json', 'data/terms.json', 'data/cases.json'];
 

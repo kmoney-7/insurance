@@ -1,0 +1,235 @@
+{
+ "meta": {
+  "schema": 2,
+  "updatedAt": "2026-12-12T17:30:00+09:00",
+  "dataset": "real",
+  "note": "실제 공개 자료 기반. 상품은 보험사 출시 발표 기사, 공통 항목은 법령·표준약관, 판례는 판결문·법률 보도에서 확인한 내용만 요약했습니다. 보험금 판단은 약관 원문과 판결문으로 확인하세요."
+ },
+ "companies": [
+  {
+   "id": "hyundai",
+   "name": "현대해상",
+   "type": "손해보험",
+   "order": 1,
+   "site": "https://www.hi.co.kr",
+   "pub": "https://kpub.knia.or.kr",
+   "pinned": true
+  },
+  {
+   "id": "samsungfire",
+   "name": "삼성화재",
+   "type": "손해보험",
+   "order": 2,
+   "site": "https://www.samsungfire.com",
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "db",
+   "name": "DB손해보험",
+   "type": "손해보험",
+   "order": 3,
+   "site": "https://www.idbins.com",
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "kb",
+   "name": "KB손해보험",
+   "type": "손해보험",
+   "order": 4,
+   "site": "https://www.kbinsure.co.kr",
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "meritz",
+   "name": "메리츠화재",
+   "type": "손해보험",
+   "order": 5,
+   "site": "https://www.meritzfire.com",
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "hanwhagen",
+   "name": "한화손해보험",
+   "type": "손해보험",
+   "order": 6,
+   "site": "https://www.hwgeneralins.com",
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "lotte",
+   "name": "롯데손해보험",
+   "type": "손해보험",
+   "order": 7,
+   "site": "https://www.lotteins.co.kr",
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "heungkuk",
+   "name": "흥국화재",
+   "type": "손해보험",
+   "order": 8,
+   "site": "https://www.heungkukfire.co.kr",
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "nhfire",
+   "name": "NH농협손해보험",
+   "type": "손해보험",
+   "order": 9,
+   "site": "https://www.nhfire.co.kr",
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "hana",
+   "name": "하나손해보험",
+   "type": "손해보험",
+   "order": 10,
+   "site": "https://www.hanainsure.co.kr",
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "linafire",
+   "name": "라이나손해보험",
+   "type": "손해보험",
+   "order": 11,
+   "site": null,
+   "pub": "https://kpub.knia.or.kr"
+  },
+  {
+   "id": "samsunglife",
+   "name": "삼성생명",
+   "type": "생명보험",
+   "order": 20,
+   "site": "https://www.samsunglife.com",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "hanwhalife",
+   "name": "한화생명",
+   "type": "생명보험",
+   "order": 21,
+   "site": "https://www.hanwhalife.com",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "kyobo",
+   "name": "교보생명",
+   "type": "생명보험",
+   "order": 22,
+   "site": "https://www.kyobo.com",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "shinhan",
+   "name": "신한라이프",
+   "type": "생명보험",
+   "order": 24,
+   "site": "https://www.shinhanlife.co.kr",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "nhlife",
+   "name": "NH농협생명",
+   "type": "생명보험",
+   "order": 25,
+   "site": "https://www.nhlife.co.kr",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "tongyang",
+   "name": "동양생명",
+   "type": "생명보험",
+   "order": 26,
+   "site": "https://www.myangel.co.kr",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "kblife",
+   "name": "KB라이프",
+   "type": "생명보험",
+   "order": 27,
+   "site": "https://www.kblife.co.kr",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "dblife",
+   "name": "DB생명",
+   "type": "생명보험",
+   "order": 28,
+   "site": "https://www.idblife.com",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "hklife",
+   "name": "흥국생명",
+   "type": "생명보험",
+   "order": 29,
+   "site": "https://www.heungkuklife.co.kr",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "abl",
+   "name": "ABL생명",
+   "type": "생명보험",
+   "order": 30,
+   "site": "https://www.abllife.co.kr",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "lina",
+   "name": "라이나생명",
+   "type": "생명보험",
+   "order": 31,
+   "site": "https://www.lina.co.kr",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "kdb",
+   "name": "KDB생명",
+   "type": "생명보험",
+   "order": 32,
+   "site": "https://www.kdblife.co.kr",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "metlife",
+   "name": "메트라이프생명",
+   "type": "생명보험",
+   "order": 33,
+   "site": "https://www.metlife.co.kr",
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "imlife",
+   "name": "iM라이프",
+   "type": "생명보험",
+   "order": 34,
+   "site": null,
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "fubon",
+   "name": "푸본현대생명",
+   "type": "생명보험",
+   "order": 35,
+   "site": null,
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "chubb",
+   "name": "처브라이프",
+   "type": "생명보험",
+   "order": 36,
+   "site": null,
+   "pub": "https://pub.insure.or.kr"
+  },
+  {
+   "id": "common",
+   "name": "공통·보험사 비공개",
+   "type": "법령·표준약관·익명 판례",
+   "order": 99,
+   "site": null,
+   "pub": "https://www.law.go.kr"
+  }
+ ]
+}

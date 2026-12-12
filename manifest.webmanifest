@@ -1,0 +1,22 @@
+{
+ "name": "보험 분석",
+ "short_name": "보험분석",
+ "description": "보험사별 약관과 보상 사례·판례 검색",
+ "lang": "ko",
+ "start_url": "./#terms",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ffffff",
+ "theme_color": "#00463c",
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+  {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}
+ ],
+ "shortcuts": [
+  {"name": "보험상품 약관", "url": "./#terms"},
+  {"name": "보상 사례·판례", "url": "./#cases"}
+ ]
+}

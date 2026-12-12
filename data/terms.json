@@ -1,0 +1,5244 @@
+{
+ "meta": {
+  "schema": 2,
+  "updatedAt": "2026-12-12T17:30:00+09:00",
+  "dataset": "real",
+  "note": "실제 공개 자료 기반. 상품은 보험사 출시 발표 기사, 공통 항목은 법령·표준약관, 판례는 판결문·법률 보도에서 확인한 내용만 요약했습니다. 보험금 판단은 약관 원문과 판결문으로 확인하세요."
+ },
+ "products": [
+  {
+   "id": "hd-caredouble",
+   "company": "hyundai",
+   "name": "케어더블암치매보험",
+   "category": "건강보험(암·치매)",
+   "status": "판매중",
+   "launchDate": "2026-01-08",
+   "updatedAt": "2026-01-08",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "암·치매 순서별 보장",
+     "trigger": "암을 먼저 진단받으면 암 진단 가입금액 100% 지급 후 중증치매(CDR 3점 이상) 진단 시 중증치매 진단 가입금액의 200% 추가 지급. 중증치매를 먼저 진단받은 경우도 같은 구조",
+     "amount": "100% → 200%"
+    },
+    {
+     "name": "초기집중형 암치료비 (신설)",
+     "trigger": "진단 후 1~5년 내 치료 시 매년 가입금액의 200%, 6~10년 내 100% 지급",
+     "amount": "200% / 100%"
+    },
+    {
+     "name": "치매주요치료비 (신설)",
+     "trigger": "치매 약물·약제 치료(레켐비, 메만틴 등)와 치매 통원 치료 보장",
+     "amount": ""
+    },
+    {
+     "name": "표적치매약물허가치료비",
+     "trigger": "레켐비 등, 1회 50만원 최대 36회",
+     "amount": "최대 1억8,000만원"
+    },
+    {
+     "name": "특정치매약제치료비",
+     "trigger": "도네페질 등",
+     "amount": "연 1회 50만원"
+    },
+    {
+     "name": "치매 직접치료 통원일당",
+     "trigger": "연 12회",
+     "amount": "최대 120만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-01-08",
+     "summary": "출시 발표 (데일리안 2026.1.8)"
+    }
+   ],
+   "standards": [
+    "std-cancer",
+    "std-sangbeop"
+   ],
+   "tags": [
+    "암",
+    "치매",
+    "CDR",
+    "케어더블"
+   ],
+   "source": "https://www.dailian.co.kr/news/view/1595696",
+   "sample": false
+  },
+  {
+   "id": "hd-insaeng",
+   "company": "hyundai",
+   "name": "인생의품격종합보험",
+   "category": "종합보험",
+   "status": "판매중",
+   "launchDate": "2026-04-07",
+   "updatedAt": "2026-04-07",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "15~90세",
+   "period": "90세 또는 100세 만기",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "복층형 구조",
+     "trigger": "경제활동기에는 보장을 강화하고 은퇴 후 생활 여건에 맞춰 보장 조정",
+     "amount": ""
+    },
+    {
+     "name": "전환형 구조",
+     "trigger": "사망담보 해약환급금으로 은퇴 후 필요한 보장으로 전환. 전환 패키지 최대 2개, 납입 완료 1개월 전 신청 시 별도 심사 없이 전환",
+     "amount": ""
+    },
+    {
+     "name": "중도부가특약 서비스",
+     "trigger": "가입 후 최신 의료기술 등 신담보 추가 가능",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-07",
+     "summary": "출시 발표 (스마트투데이 2026.4.7)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "종합",
+    "전환형",
+    "은퇴"
+   ],
+   "source": "https://www.smarttoday.co.kr/ko-kr/articles/106246",
+   "sample": false
+  },
+  {
+   "id": "hd-gng2040",
+   "company": "hyundai",
+   "name": "굿앤굿2040종합보험",
+   "category": "종합보험",
+   "status": "판매중",
+   "launchDate": "2026-04-27",
+   "updatedAt": "2026-04-27",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "20~40세",
+   "period": "80·90·100세 만기",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "무해지형",
+     "trigger": "해약환급금을 줄여 보험료 부담을 낮춤",
+     "amount": ""
+    },
+    {
+     "name": "골절·화상 반복 보장",
+     "trigger": "사고 때마다 반복 보장, 한 사고로 여러 부위를 다치면 추가 보험금",
+     "amount": ""
+    },
+    {
+     "name": "정신질환통합보장 (신설)",
+     "trigger": "진단, 상담 등 통원, 입원, 약물 치료를 세분화해 보장. 특정자가면역질환, 원형탈모, 내향성 손발톱 등으로 범위 확대",
+     "amount": ""
+    },
+    {
+     "name": "매달받는 생활비",
+     "trigger": "암, 뇌출혈 등 8대 사유 발생 시 60세 또는 65세까지 매달 확정 보험금",
+     "amount": ""
+    },
+    {
+     "name": "8대 중증 생활비",
+     "trigger": "매월 100만원",
+     "amount": "최대 800만원"
+    },
+    {
+     "name": "운전자 담보",
+     "trigger": "20년 만기 운전자 담보 6종 선택",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-27",
+     "summary": "출시 발표 (아시아경제 2026.4.27)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "2040",
+    "무해지",
+    "생활비",
+    "정신질환"
+   ],
+   "source": "https://view.asiae.co.kr/article/2026042709453167451",
+   "sample": false
+  },
+  {
+   "id": "hd-naemom",
+   "company": "hyundai",
+   "name": "내몸엔(N)맞춤간편건강보험",
+   "category": "간편(유병자)보험",
+   "status": "판매중",
+   "launchDate": "2026-07-09",
+   "updatedAt": "2026-07-09",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "질병별 고지 항목 세분화",
+     "trigger": "기존 6대 질병 고지에서 간경화증을 빼고 암, 협심증, 급성심근경색증, 심장판막질환, 뇌졸중증 등 5대 질병 중심으로 구성",
+     "amount": ""
+    },
+    {
+     "name": "유병자형 3종",
+     "trigger": "암 유병자형, 뇌·심장 유병자형, 유병자형으로 나누고 5년 무사고 여부를 암과 뇌·심장질환별로 각각 적용",
+     "amount": ""
+    },
+    {
+     "name": "암 유병자형",
+     "trigger": "최근 5년 내 암 치료 이력이 있고 뇌·심장질환은 5년 이상 무사고인 고객 대상, 뇌·심장 보장 한도 확대",
+     "amount": ""
+    },
+    {
+     "name": "뇌·심장 유병자형",
+     "trigger": "암 보장 한도 강화",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-07-09",
+     "summary": "출시 발표 (스마트투데이 2026.7.9)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop",
+    "std-cancer"
+   ],
+   "tags": [
+    "간편",
+    "유병자",
+    "고지"
+   ],
+   "source": "https://www.smarttoday.co.kr/ko-kr/articles/109365",
+   "sample": false
+  },
+  {
+   "id": "sf-onton",
+   "company": "samsungfire",
+   "name": "온[ON]통보장",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-07-06",
+   "updatedAt": "2026-07-06",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "간·폐·신장 치료비 특약",
+     "trigger": "장기이식수술, 절제수술, 다빈도 수술, 중환자실 입원 보장",
+     "amount": ""
+    },
+    {
+     "name": "근골격계 치료비 특약",
+     "trigger": "관절경·비관절경 수술, 중증 무릎관절연골손상 특정 줄기세포 치료 보장",
+     "amount": ""
+    },
+    {
+     "name": "통합보장 구조",
+     "trigger": "질병을 6개 영역으로 나눠 보장금액을 관리하고, 치료비 지급 후 남은 보장금액을 활용",
+     "amount": ""
+    },
+    {
+     "name": "보장금액 복원",
+     "trigger": "10년마다 보장금액을 최초 가입금액 수준으로 복원",
+     "amount": ""
+    },
+    {
+     "name": "가입 유형",
+     "trigger": "건강고지형, 간편고지형, 해약환급금 미지급형 (갱신형·비갱신형 선택)",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-07-06",
+     "summary": "출시 발표 (이코노미스트 2026.7.6)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "통합보장",
+    "간",
+    "폐",
+    "신장",
+    "근골격계"
+   ],
+   "source": "https://economist.co.kr/article/view/ecn202607060006",
+   "sample": false
+  },
+  {
+   "id": "sf-thefit",
+   "company": "samsungfire",
+   "name": "THE FIT",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-10-19",
+   "updatedAt": "2026-10-19",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "통합치료비 보장",
+     "trigger": "암·순환계 중심에서 간·폐·신장질환 등으로 확대, 초기 검사·약물치료부터 입원·수술, 회복까지 보장",
+     "amount": ""
+    },
+    {
+     "name": "4개 모듈",
+     "trigger": "건강·요양·운전자·주거",
+     "amount": ""
+    },
+    {
+     "name": "가족 결합 할인",
+     "trigger": "가족이 함께 가입하면 가족 모두 보험료 할인",
+     "amount": "5%"
+    },
+    {
+     "name": "서비스 바우처",
+     "trigger": "병원동행, 가정케어, 병원 에스코트, 치료 숙박 지원, 가사도우미 등 10종 중 선택",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-10-19",
+     "summary": "출시 발표 (SBS Biz 2026.10.19)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "모듈형",
+    "가족할인",
+    "요양",
+    "운전자"
+   ],
+   "source": "https://biz.sbs.co.kr/amp/article/20000340708",
+   "sample": false
+  },
+  {
+   "id": "db-yoyang",
+   "company": "db",
+   "name": "요양실손보장보험",
+   "category": "간병·요양보험",
+   "status": "판매중",
+   "launchDate": "2023-07-06",
+   "updatedAt": "2023-07-06",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "최대 75세 (유병자 간편플랜 별도)",
+   "period": "100세까지 보장",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "장기요양 본인부담금 실손",
+     "trigger": "장기요양 1~5등급 판정 후 요양원(시설급여)·방문요양(재가급여) 본인부담금 실손 보장",
+     "amount": "시설 월 70만원 / 재가 월 30만원 한도"
+    },
+    {
+     "name": "요양원 비급여 특약",
+     "trigger": "식재료비, 상급침실이용비용",
+     "amount": "각 월 60만원 한도"
+    },
+    {
+     "name": "방문요양 추가 보장",
+     "trigger": "월 20회까지, 1~2등급 1일 최고 6만원, 3~5등급 1일 최고 2만원",
+     "amount": "월 최대 120만원"
+    },
+    {
+     "name": "노인학대범죄피해위로금",
+     "trigger": "노인학대범죄 피해 시",
+     "amount": "최대 300만원"
+    },
+    {
+     "name": "인지지원등급 주·야간보호",
+     "trigger": "월 10회",
+     "amount": "1일 최고 5만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2023-07-06",
+     "summary": "출시 발표 (CEO스코어데일리 2023.7.6 · 최대 6개월 배타적사용권 획득(2023.8 보도))"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "요양",
+    "장기요양",
+    "실손",
+    "배타적사용권"
+   ],
+   "source": "https://www.ceoscoredaily.com/page/view/2023070611042192322",
+   "sample": false
+  },
+  {
+   "id": "db-reentry",
+   "company": "db",
+   "name": "나에게맞춘 초경증 간편·고당지 간편 / 건강할때 가입하는 청춘어람·행복플러스",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-07-15",
+   "updatedAt": "2026-07-15",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "80·90세 만기 → 100세 재가입",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "만기 후 재가입",
+     "trigger": "80세 또는 90세 만기로 가입 후 만기 때 건강고지·심사 없이 100세까지 재가입",
+     "amount": ""
+    },
+    {
+     "name": "암 진단 후에도 재가입",
+     "trigger": "보험기간 중 암 진단을 받아도 계약을 만기까지 유지하면 재가입 신청 가능",
+     "amount": ""
+    },
+    {
+     "name": "보험료 예시",
+     "trigger": "암주요치료비 1,000만원 가입 사례에서 90세 만기 후 재가입형이 처음부터 100세 만기 가입보다 보험료가 낮음",
+     "amount": "약 15% 낮음"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-07-15",
+     "summary": "보도 (메트로경제 2026.7.15, 7월 주력 건강보험 4종)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "재가입",
+    "간편",
+    "고당지"
+   ],
+   "source": "https://v.daum.net/v/20260715074015939",
+   "sample": false
+  },
+  {
+   "id": "kb-fittech",
+   "company": "kb",
+   "name": "KB다이렉트 핏(Fit)테크 건강보험",
+   "category": "건강보험(다이렉트)",
+   "status": "판매중",
+   "launchDate": "2026-05-17",
+   "updatedAt": "2026-05-17",
+   "dateLabel": "판매 보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "건강고지 할인",
+     "trigger": "6~10년간 입원·수술과 3대 질병(암·심근경색·뇌졸중) 이력이 없으면 할인된 보험료",
+     "amount": "기존 자사 상품 대비 최대 약 25% 저렴"
+    },
+    {
+     "name": "무사고 계약전환",
+     "trigger": "가입 후 무사고를 유지하면 더 저렴한 고지형으로 전환 (보장은 동일, 보험료만 변경)",
+     "amount": ""
+    },
+    {
+     "name": "필수 보장",
+     "trigger": "암 진단, 입원, 수술 등",
+     "amount": ""
+    },
+    {
+     "name": "선택 패키지",
+     "trigger": "비만·검진, 암, 뇌·심장, 입·통원·간병, 수술, 생활속 위험",
+     "amount": ""
+    },
+    {
+     "name": "건강체 보험료",
+     "trigger": "6~10년 동안 입원·수술 및 암·심근경색·뇌졸중 이력이 없으면 자사 기존 상품 대비",
+     "amount": "최대 약 -25%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-17",
+     "summary": "판매 보도 (인더뉴스 2026.5.17 · KB Think 2026.9.11)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "다이렉트",
+    "건강고지",
+    "2030"
+   ],
+   "source": "https://www.inthenews.co.kr/news/article.html?no=86926",
+   "sample": false
+  },
+  {
+   "id": "kb-autochild",
+   "company": "kb",
+   "name": "KB다이렉트 자동차보험 자녀할인특약",
+   "category": "자동차보험(특약)",
+   "status": "판매중",
+   "launchDate": "2026-03-31",
+   "updatedAt": "2026-03-31",
+   "dateLabel": "안내 게시",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "가입 대상",
+     "trigger": "임신 중 태아부터 만 13세 이하 자녀가 있는 고객 (태아 시기 할인율이 가장 높음)",
+     "amount": ""
+    },
+    {
+     "name": "적용 차종",
+     "trigger": "개인 소유 승용차, 다인승, 업무용 개인승합 3종·경승합, 개인화물 4종·경화물",
+     "amount": ""
+    },
+    {
+     "name": "할인 대상 담보",
+     "trigger": "대인배상, 대물배상, 자기신체사고, 무보험차상해, 자기차량손해 (긴급출동·특약 보험료 제외)",
+     "amount": "할인율은 홈페이지 안내"
+    },
+    {
+     "name": "중복 적용",
+     "trigger": "대중교통 이용할인 특약, 마일리지 특약과 중복 적용 가능",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-03-31",
+     "summary": "안내 게시 (KB Think 2026.3.31)"
+    }
+   ],
+   "standards": [
+    "std-auto"
+   ],
+   "tags": [
+    "자동차",
+    "자녀할인",
+    "태아"
+   ],
+   "source": "https://kbthink.com/insurance/insurer/260331.html",
+   "sample": false
+  },
+  {
+   "id": "mz-ttottoam",
+   "company": "meritz",
+   "name": "또.또.암 (원투쓰리 표적항암 결합)",
+   "category": "암보험",
+   "status": "판매중",
+   "launchDate": "2026-07-15",
+   "updatedAt": "2026-07-15",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "비급여 암통합치료비",
+     "trigger": "비급여 암 치료비 통합 보장",
+     "amount": "연 1억원"
+    },
+    {
+     "name": "원투쓰리 표적항암",
+     "trigger": "약물 종류별 표적항암 치료: 첫 번째 1억원, 두 번째·세 번째 각 5,000만원",
+     "amount": "최대 2억원"
+    },
+    {
+     "name": "결합 구성",
+     "trigger": "위 두 항목을 함께 가입 시 암 치료비 보장 구성",
+     "amount": "최대 3억원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-07-15",
+     "summary": "보도 (메트로경제 2026.7.15)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "암",
+    "표적항암",
+    "비급여"
+   ],
+   "source": "https://v.daum.net/v/20260715074015939",
+   "sample": false
+  },
+  {
+   "id": "mz-petcat",
+   "company": "meritz",
+   "name": "(무)펫퍼민트 Cat보험",
+   "category": "펫보험",
+   "status": "판매 확인 필요",
+   "launchDate": "2019-04-01",
+   "updatedAt": "2019-04-01",
+   "dateLabel": "출시",
+   "version": "",
+   "joinAge": "생후 91일~만 8세",
+   "period": "3년 단위 자동갱신, 최대 만 20세",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "통원의료비 (통원수술 포함)",
+     "trigger": "기본 보장",
+     "amount": "연간 500만원 한도"
+    },
+    {
+     "name": "입원의료비 (입원수술 포함)",
+     "trigger": "선택 가입",
+     "amount": "연간 500만원 한도"
+    },
+    {
+     "name": "보장비율",
+     "trigger": "의료비 보장비율 선택",
+     "amount": "50% 또는 70%"
+    },
+    {
+     "name": "자동청구",
+     "trigger": "인투벳 전자차트 사용 동물병원 약 1,600곳에서 보험금 자동청구",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2019-04-01",
+     "summary": "출시 (인사이트 2019.3.28 · 현재 판매 여부는 공시실 확인)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "펫",
+    "고양이"
+   ],
+   "source": "https://www.insight.co.kr/news/219190",
+   "sample": false
+  },
+  {
+   "id": "hg-women4",
+   "company": "hanwhagen",
+   "name": "한화 시그니처 여성 건강보험4.0 무배당",
+   "category": "여성건강보험",
+   "status": "판매중",
+   "launchDate": "2026-01-05",
+   "updatedAt": "2026-01-05",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "15~89세",
+   "period": "80·90·100세 만기",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "가정폭력 등 법률비용",
+     "trigger": "이혼소송 시 심급별 지급 (업계 최초)",
+     "amount": "심급별 1,000만원, 최대 3,000만원"
+    },
+    {
+     "name": "임신지원금",
+     "trigger": "임신 시 1회",
+     "amount": "50만원"
+    },
+    {
+     "name": "난임 치료",
+     "trigger": "인공수정·체외수정 합산, 착상확률개선검사(PGT-A) 신설",
+     "amount": "최대 8회"
+    },
+    {
+     "name": "출산지원금",
+     "trigger": "산후조리원 비용, 입원 중 자녀 돌봄 비용 추가",
+     "amount": "첫째 100만원 · 둘째 300만원 · 셋째 500만원"
+    },
+    {
+     "name": "여성 질환 통합 치료비",
+     "trigger": "암·유사암, 자궁내막증·자궁근종 등",
+     "amount": "연간 최대 1억원"
+    },
+    {
+     "name": "완경·골다공증",
+     "trigger": "치료에 의한 완경(폐경)진단비, 골다공증 진단비Ⅱ",
+     "amount": ""
+    },
+    {
+     "name": "재판상 이혼소송 법률비용",
+     "trigger": "심급별 1,000만원",
+     "amount": "최대 3,000만원"
+    },
+    {
+     "name": "임신지원금·산후조리원",
+     "trigger": "임신지원금 1회 50만원, 산후조리원 최대 14일",
+     "amount": ""
+    },
+    {
+     "name": "난임 검사·치료",
+     "trigger": "착상확률개선검사비 1회 200만원, 급여 인공·체외수정",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-01-05",
+     "summary": "출시 발표 (데일리안 2026.1.5)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "여성",
+    "출산",
+    "난임",
+    "법률비용"
+   ],
+   "source": "https://www.dailian.co.kr/news/view/1594321",
+   "sample": false
+  },
+  {
+   "id": "hg-pregnant",
+   "company": "hanwhagen",
+   "name": "한화 다이렉트 임산부보험 무배당",
+   "category": "임산부보험(다이렉트)",
+   "status": "판매중",
+   "launchDate": "2026-10-19",
+   "updatedAt": "2026-10-19",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "20~42세",
+   "period": "최대 3년, 일시납",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "임신·출산 질환 진단비",
+     "trigger": "임신중독증, 특정임신중당뇨, 태반조기박리, 양수색전증 진단",
+     "amount": ""
+    },
+    {
+     "name": "임신·출산질환 수술비·입원비",
+     "trigger": "출산 전후 질병 위험",
+     "amount": ""
+    },
+    {
+     "name": "산후 정서 위험",
+     "trigger": "스트레스관련특정정신질환진단비, 특정수면검사지원비",
+     "amount": ""
+    },
+    {
+     "name": "가입 경로",
+     "trigger": "한화손보 다이렉트 홈페이지, 캐롯 앱",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-10-19",
+     "summary": "출시 발표 (SBS Biz 2026.10.19)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "임산부",
+    "다이렉트",
+    "출산"
+   ],
+   "source": "https://biz.sbs.co.kr/amp/article/20000340707",
+   "sample": false
+  },
+  {
+   "id": "lt-water",
+   "company": "lotte",
+   "name": "CREW 물놀이 갈땐 보험",
+   "category": "단기 상해보험",
+   "status": "판매중",
+   "launchDate": "2026-07-07",
+   "updatedAt": "2026-07-07",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "0~64세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "골절 진단",
+     "trigger": "물놀이 중 골절",
+     "amount": "10만원"
+    },
+    {
+     "name": "골절 수술비",
+     "trigger": "골절 수술",
+     "amount": "30만원"
+    },
+    {
+     "name": "후유장해",
+     "trigger": "물놀이 사고 후유장해",
+     "amount": "200만원"
+    },
+    {
+     "name": "배상책임 (선택)",
+     "trigger": "타인에게 끼친 손해배상금",
+     "amount": "최대 500만원"
+    },
+    {
+     "name": "플랜",
+     "trigger": "워터파크 플랜(놀이기구 외상·관절 손상), 바다·계곡 플랜(자연환경 질환)",
+     "amount": "회당 1천원대 보험료"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-07-07",
+     "summary": "출시 발표 (SBS Biz 2026.7.7, 생활 플랫폼 앨리스)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "물놀이",
+    "미니보험",
+    "앨리스"
+   ],
+   "source": "https://biz.sbs.co.kr/amp/article/20000321181",
+   "sample": false
+  },
+  {
+   "id": "hk-godangji",
+   "company": "heungkuk",
+   "name": "무배당 흥Good 고당지 3.10.5 간편종합보험",
+   "category": "간편종합보험",
+   "status": "판매중",
+   "launchDate": "2026-02-24",
+   "updatedAt": "2026-02-24",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "20~90세",
+   "period": "80·90·100세 만기",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "보험료 할인",
+     "trigger": "고혈압·당뇨·고지혈증이 모두 없는 고객",
+     "amount": "기존 3.10.5 대비 최대 10%"
+    },
+    {
+     "name": "5대 질병 통합치료지원비 (보험금증가형)",
+     "trigger": "고혈압·당뇨·고지혈증·대상포진·통풍",
+     "amount": "차수별 합산 최대 1,000만원"
+    },
+    {
+     "name": "암·순환계 주요치료 생활비",
+     "trigger": "모든 병원에서의 수술·방사선·약물치료",
+     "amount": ""
+    },
+    {
+     "name": "납입면제",
+     "trigger": "암(유사암 제외)·뇌졸중·급성심근경색증 진단 또는 상해·질병 80% 이상 후유장해",
+     "amount": ""
+    },
+    {
+     "name": "종 구분",
+     "trigger": "질환 유무에 따라 1형~7형 차등 할증",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-02-24",
+     "summary": "출시 발표 (스마트투데이 2026.2.24)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop",
+    "std-cancer"
+   ],
+   "tags": [
+    "고당지",
+    "간편",
+    "할인"
+   ],
+   "source": "https://www.smarttoday.co.kr/ko-kr/articles/103622",
+   "sample": false
+  },
+  {
+   "id": "sl-senior",
+   "company": "samsunglife",
+   "name": "삼성 시니어대표건강보험 종합보장형",
+   "category": "시니어 건강보험",
+   "status": "판매중",
+   "launchDate": "2026-10-21",
+   "updatedAt": "2026-10-21",
+   "dateLabel": "개정 출시",
+   "version": "",
+   "joinAge": "30~75세",
+   "period": "",
+   "payPeriod": "15·20·25년납",
+   "coverages": [
+    {
+     "name": "폐렴 보장",
+     "trigger": "폐렴 진단·입원·중환자실 치료, 입원은 CURB-65 중증도에 따라 보장금액 차등",
+     "amount": ""
+    },
+    {
+     "name": "특정관절질환및손상보장특약",
+     "trigger": "로봇 슬관절 인공관절 치환술 추가",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-10-21",
+     "summary": "개정 출시 (시사경제 2026.10.20, 개정 출시)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "시니어",
+    "폐렴",
+    "인공관절"
+   ],
+   "source": "https://sateconomy.co.kr/news/view/1065574146831035",
+   "sample": false
+  },
+  {
+   "id": "sl-ltc",
+   "company": "samsunglife",
+   "name": "삼성 시니어대표건강보험 LTC통합치료형",
+   "category": "시니어 건강보험",
+   "status": "판매중",
+   "launchDate": "2026-10-21",
+   "updatedAt": "2026-10-21",
+   "dateLabel": "신규 출시",
+   "version": "",
+   "joinAge": "30~70세",
+   "period": "",
+   "payPeriod": "10·15·20년납",
+   "coverages": [
+    {
+     "name": "LTC 통합치료 특약",
+     "trigger": "장기요양 1~5등급 판정 후 재가·시설급여, 요양병원 입원, 중환자실, 혈액투석·수혈, 재활 등 치료비를 하나의 특약으로 보장",
+     "amount": ""
+    },
+    {
+     "name": "환급률",
+     "trigger": "납입 완료 후 환급률 100% 이상 설계 (가입나이·납입기간·고지유형에 따라 미달 가능)",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-10-21",
+     "summary": "신규 출시 (시사경제 2026.10.20)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "시니어",
+    "장기요양",
+    "LTC"
+   ],
+   "source": "https://sateconomy.co.kr/news/view/1065574146831035",
+   "sample": false
+  },
+  {
+   "id": "hl-needwhole",
+   "company": "hanwhalife",
+   "name": "한화생명 필요할때 쓰는 종신보험",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-10-14",
+   "updatedAt": "2026-10-14",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "최대 65세 (일반·간편)",
+   "period": "",
+   "payPeriod": "10년납 또는 12년납",
+   "coverages": [
+    {
+     "name": "사망보험금 체증",
+     "trigger": "10년납 기준 5년 차부터 4년간 매년 15%, 9년 차부터 10년간 매년 5% 체증",
+     "amount": "최대 210%"
+    },
+    {
+     "name": "생애자금인출전환",
+     "trigger": "완납 후 계약일부터 20년 시점 이내에 납입보험료 전액 인출 (일시 또는 2~8년 분할)",
+     "amount": "납입보험료 100%"
+    },
+    {
+     "name": "인출 후 보장 유지",
+     "trigger": "인출 후에도 적립금 계속 증가, 잔여 사망보장 종신 유지",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-10-14",
+     "summary": "출시 발표 (SBS Biz 2026.10.14)"
+    }
+   ],
+   "standards": [
+    "std-life",
+    "std-sangbeop"
+   ],
+   "tags": [
+    "종신",
+    "체증",
+    "인출"
+   ],
+   "source": "https://biz.sbs.co.kr/amp/article/20000339972",
+   "sample": false
+  },
+  {
+   "id": "kl-sonju-health",
+   "company": "kyobo",
+   "name": "교보손주사랑건강보험 (무배당)",
+   "category": "어린이 건강보험",
+   "status": "판매중",
+   "launchDate": "2026-04-28",
+   "updatedAt": "2026-04-28",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "태아~15세",
+   "period": "30세 만기",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "출생 전후 보장",
+     "trigger": "임신중독증, 저체중아 지원, 신생아 보장",
+     "amount": ""
+    },
+    {
+     "name": "중대질병·재해",
+     "trigger": "소아암·양성뇌종양·뇌출혈 등 중대질병, 화상치료, 교통재해",
+     "amount": ""
+    },
+    {
+     "name": "손주사랑자금 전환",
+     "trigger": "대학 입학 시기(20~25세)에 주계약 보험료 감액으로 매년 최대 5년 수령",
+     "amount": ""
+    },
+    {
+     "name": "다자녀 할인",
+     "trigger": "자녀 2명 이상이면 1명만 가입해도 주계약 보험료 할인",
+     "amount": "1%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-28",
+     "summary": "출시 발표 (머니투데이 2026.4.28)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "손주",
+    "어린이",
+    "태아"
+   ],
+   "source": "https://www.mt.co.kr/finance/2026/04/28/2026042810504016958",
+   "sample": false
+  },
+  {
+   "id": "kl-sonju-whole",
+   "company": "kyobo",
+   "name": "교보손주사랑포에버종신보험 (무배당)",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-04-28",
+   "updatedAt": "2026-04-28",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "40~75세",
+   "period": "",
+   "payPeriod": "10년납",
+   "coverages": [
+    {
+     "name": "사망보험금 체증",
+     "trigger": "매년 5%씩 증가",
+     "amount": "최대 150%"
+    },
+    {
+     "name": "유지보너스",
+     "trigger": "납입 완료 시점에 납입보험료의 일정 비율 추가 적립",
+     "amount": "18~20%"
+    },
+    {
+     "name": "납입면제",
+     "trigger": "조부모 유고, 특정3대질환(암·뇌·심장) 진단, 장해지급률 50% 이상 장해",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-28",
+     "summary": "출시 발표 (머니투데이 2026.4.28)"
+    }
+   ],
+   "standards": [
+    "std-life",
+    "std-sangbeop"
+   ],
+   "tags": [
+    "종신",
+    "손주",
+    "조부모"
+   ],
+   "source": "https://www.mt.co.kr/finance/2026/04/28/2026042810504016958",
+   "sample": false
+  },
+  {
+   "id": "std-sangbeop",
+   "company": "common",
+   "name": "상법 제4편(보험) 핵심 조항",
+   "category": "법령",
+   "status": "시행중",
+   "launchDate": "2015-03-12",
+   "updatedAt": "2015-03-12",
+   "dateLabel": "개정 시행",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [],
+   "exclusions": [],
+   "clauses": [
+    {
+     "no": "제638조의3 약관의 교부·설명",
+     "text": "보험자는 계약 체결 시 약관을 교부하고 중요한 내용을 설명해야 하며, 위반 시 보험계약자는 계약 성립일부터 3개월 이내에 계약을 취소할 수 있습니다."
+    },
+    {
+     "no": "제651조 고지의무 위반과 해지",
+     "text": "계약 당시 고의 또는 중대한 과실로 중요한 사항을 알리지 않거나 부실하게 알린 경우, 보험자는 그 사실을 안 날부터 1월 내, 계약 체결일부터 3년 내에 계약을 해지할 수 있습니다."
+    },
+    {
+     "no": "제652조 위험 변경·증가의 통지",
+     "text": "보험기간 중 사고 발생 위험이 현저하게 변경·증가된 사실을 안 때에는 지체 없이 보험자에게 통지해야 하며, 이를 게을리하면 보험자는 그 사실을 안 날부터 1월 내에 해지할 수 있습니다."
+    },
+    {
+     "no": "제655조 해지와 보험금청구권",
+     "text": "보험사고 후 해지해도 보험금을 지급할 책임이 없으나, 고지의무 위반 등이 보험사고 발생에 영향을 미치지 않았음이 증명된 경우에는 지급합니다 (증명책임은 계약자 측)."
+    },
+    {
+     "no": "제659조 보험자의 면책",
+     "text": "보험계약자·피보험자·보험수익자의 고의 또는 중대한 과실로 생긴 사고는 보상하지 않습니다."
+    },
+    {
+     "no": "제732조의2·제739조 중과실 사고",
+     "text": "사망·상해를 보험사고로 하는 보험은 중대한 과실로 생긴 사고도 보험금을 지급합니다."
+    },
+    {
+     "no": "제662조 소멸시효",
+     "text": "보험금청구권은 3년간 행사하지 않으면 시효로 소멸합니다."
+    }
+   ],
+   "history": [
+    {
+     "version": "",
+     "date": "2015-03-12",
+     "summary": "보험편 개정 시행 (소멸시효 3년 등)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "고지의무",
+    "통지의무",
+    "소멸시효",
+    "설명의무",
+    "면책"
+   ],
+   "source": "https://www.law.go.kr/법령/상법",
+   "sample": false
+  },
+  {
+   "id": "std-yakgwan",
+   "company": "common",
+   "name": "약관의 규제에 관한 법률 — 명시·설명과 해석 원칙",
+   "category": "법령",
+   "status": "시행중",
+   "launchDate": "",
+   "updatedAt": "",
+   "dateLabel": "시행",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [],
+   "exclusions": [],
+   "clauses": [
+    {
+     "no": "제3조 약관의 명시·설명의무",
+     "text": "사업자는 약관의 중요한 내용을 고객이 이해할 수 있도록 설명해야 하며, 위반한 경우 해당 약관을 계약의 내용으로 주장할 수 없습니다."
+    },
+    {
+     "no": "제5조 약관의 해석",
+     "text": "약관은 신의성실의 원칙에 따라 공정하게 해석하며, 뜻이 명백하지 않은 경우에는 고객에게 유리하게 해석합니다 (작성자 불이익 원칙)."
+    }
+   ],
+   "history": [
+    {
+     "version": "",
+     "date": "",
+     "summary": "판례에서 반복 인용되는 해석 원칙"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "설명의무",
+    "작성자불이익",
+    "약관해석"
+   ],
+   "source": "https://www.law.go.kr/법령/약관의규제에관한법률",
+   "sample": false
+  },
+  {
+   "id": "std-silson",
+   "company": "common",
+   "name": "실손의료보험 표준약관 (4세대, 2021.7 이후 가입)",
+   "category": "실손의료",
+   "status": "신규 가입 종료 여부는 공시 확인",
+   "launchDate": "2021-07-01",
+   "updatedAt": "2021-07-01",
+   "dateLabel": "시행",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "급여 의료비",
+     "trigger": "건강보험 급여 본인부담금",
+     "amount": "자기부담 20%"
+    },
+    {
+     "name": "비급여 의료비",
+     "trigger": "비급여 의료비 (3대 비급여 제외)",
+     "amount": "자기부담 30%"
+    },
+    {
+     "name": "3대 비급여 특약 — 도수·체외충격파·증식치료",
+     "trigger": "10회 단위로 치료 효과 확인 후 추가 보장",
+     "amount": "합산 연 350만원 · 50회"
+    },
+    {
+     "name": "3대 비급여 특약 — 비급여 주사료",
+     "trigger": "치료 목적 주사",
+     "amount": "연 250만원 · 50회"
+    },
+    {
+     "name": "3대 비급여 특약 — 비급여 MRI/MRA",
+     "trigger": "영상검사",
+     "amount": "연 300만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [
+    {
+     "no": "보상 기준: 실제 부담 비용",
+     "text": "판례상 '피보험자가 부담하는 비용'은 실제 지출한 금액입니다. 병원 할인액(2023다240916), 위험분담제 환급금(2024다223949), 건강보험 본인부담상한액 초과 환급분(2023다283913)은 보상 대상이 아닙니다."
+    },
+    {
+     "no": "입원 여부 판단",
+     "text": "입원의료비는 실질적인 입원 필요성이 있어야 하며, 백내장 수술처럼 통상 입원이 필요 없는 경우 통원 한도로 보상됩니다 (금감원 2025.3 판례 소개)."
+    }
+   ],
+   "history": [
+    {
+     "version": "",
+     "date": "2021-07-01",
+     "summary": "4세대 실손 표준약관 시행"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "실손",
+    "4세대",
+    "도수치료",
+    "비급여",
+    "자기부담"
+   ],
+   "source": "https://www.fss.or.kr",
+   "sample": false
+  },
+  {
+   "id": "std-life",
+   "company": "common",
+   "name": "생명보험 표준약관 — 자살 면책과 재해사망특약",
+   "category": "종신·생명보험",
+   "status": "시행중",
+   "launchDate": "",
+   "updatedAt": "",
+   "dateLabel": "시행",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [],
+   "exclusions": [],
+   "clauses": [
+    {
+     "no": "자살 면책 (주계약)",
+     "text": "책임개시일부터 2년 이내의 고의 자해는 보장하지 않지만, 심신상실 등으로 자유로운 의사결정을 할 수 없는 상태였다면 지급합니다. 2년이 지난 뒤의 자살은 사망보험금 지급 대상입니다."
+    },
+    {
+     "no": "재해사망특약 단서 (2010.1.29 이전 판매분)",
+     "text": "'책임개시일부터 2년 경과 후 자살' 단서가 있던 재해사망특약은 대법원 2016. 5. 12. 선고 2015다243347 판결로 재해사망보험금 지급 대상으로 해석됐습니다. 이 단서는 2010.1.29 약관 개정으로 삭제됐습니다."
+    },
+    {
+     "no": "소멸시효",
+     "text": "재해사망보험금 청구권도 3년 소멸시효가 적용되며, 시효 완성 후 청구는 기각될 수 있습니다 (대법원 2016다218713)."
+    }
+   ],
+   "history": [
+    {
+     "version": "",
+     "date": "",
+     "summary": "표준약관 및 판례 기준"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "자살면책",
+    "재해사망",
+    "소멸시효"
+   ],
+   "source": "https://www.fss.or.kr",
+   "sample": false
+  },
+  {
+   "id": "std-auto",
+   "company": "common",
+   "name": "자동차보험 표준약관 — 사고부담금·가족 면책",
+   "category": "자동차보험",
+   "status": "시행중",
+   "launchDate": "2022-07-28",
+   "updatedAt": "2022-07-28",
+   "dateLabel": "개정 시행",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [],
+   "exclusions": [],
+   "clauses": [
+    {
+     "no": "사고부담금 강화 (2022.7.28)",
+     "text": "음주·무면허·마약·뺑소니 사고의 운전자 사고부담금이 상향됐습니다."
+    },
+    {
+     "no": "무면허 대인배상Ⅱ 사고부담금",
+     "text": "대법원은 무면허 사고의 대인배상Ⅱ 사고부담금(최대 1억원) 약관 조항을 유효하다고 보고, 시행규칙상 한도는 의무보험에만 적용된다고 판단했습니다 (2026.1, 현대해상 사건)."
+    },
+    {
+     "no": "가족 소유 재물 대물 면책",
+     "text": "피보험자 또는 그 부모·배우자·자녀가 소유·사용·관리하는 재물 손해는 대물배상에서 보상하지 않으며, 대법원은 이 조항을 별도 설명이 필요 없는 조항으로 봤습니다 (2026.9, KB손해보험 사건)."
+    }
+   ],
+   "history": [
+    {
+     "version": "",
+     "date": "2022-07-28",
+     "summary": "사고부담금 상향 시행"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "자동차",
+    "사고부담금",
+    "음주",
+    "무면허",
+    "대물"
+   ],
+   "source": "https://www.molit.go.kr",
+   "sample": false
+  },
+  {
+   "id": "std-cancer",
+   "company": "common",
+   "name": "암 관련 약관 쟁점 — 분류조항·유사암",
+   "category": "암보험",
+   "status": "참고",
+   "launchDate": "2025-04-03",
+   "updatedAt": "2025-04-03",
+   "dateLabel": "판례 반영",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [],
+   "exclusions": [],
+   "clauses": [
+    {
+     "no": "원발부위 기준 분류조항",
+     "text": "갑상선암이 림프절로 전이된 경우 원발부위(갑상선) 기준으로 소액암 처리하는 조항은 설명의무 대상입니다. 설명하지 않았다면 주장할 수 없으나, 일반암 보험금에서 이미 지급한 갑상선암 보험금을 공제한 차액만 지급합니다 (2023다250746, 2023다245058)."
+    },
+    {
+     "no": "점막내암",
+     "text": "약관상 '상피내암'은 다의적이므로 대장 점막내암은 상피내암이 아닌 일반 '암'으로 봅니다 (2010다71158)."
+    },
+    {
+     "no": "유사암·면책기간",
+     "text": "유사암(갑상선암·기타피부암·제자리암·경계성종양) 분류와 보장개시일(통상 계약일부터 90일 경과 후)은 상품별 약관 원문으로 확인해야 합니다."
+    }
+   ],
+   "history": [
+    {
+     "version": "",
+     "date": "2025-04-03",
+     "summary": "대법원 2023다245058 판결 반영"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "암",
+    "갑상선암",
+    "림프절",
+    "유사암",
+    "점막내암"
+   ],
+   "source": "https://www.law.go.kr",
+   "sample": false
+  },
+  {
+   "id": "hd-perfectcancer",
+   "company": "hyundai",
+   "name": "다이렉트 퍼펙트건강보험 암플랜",
+   "category": "암보험(다이렉트)",
+   "status": "판매중",
+   "launchDate": "2026-11-15",
+   "updatedAt": "2026-11-15",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "암 진단·수술·항암치료",
+     "trigger": "암 진단비, 수술비, 항암약물·방사선치료비 보장",
+     "amount": ""
+    },
+    {
+     "name": "최신 치료 보장",
+     "trigger": "중입자치료, CAR-T 항암약물허가치료, 로봇수술 등",
+     "amount": ""
+    },
+    {
+     "name": "4종 플랜",
+     "trigger": "보장 범위와 보험료 수준에 따라 4가지 플랜 중 선택",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-15",
+     "summary": "보도 (FETV 2026.11.15 '이달의 신상품')"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "다이렉트",
+    "중입자",
+    "CAR-T",
+    "로봇수술"
+   ],
+   "source": "https://www.fetv.co.kr/news/articleView.html?idxno=313579",
+   "sample": false
+  },
+  {
+   "id": "db-minicancer",
+   "company": "db",
+   "name": "참좋은암보험(미니암플랜)",
+   "category": "암보험(인터넷 전용)",
+   "status": "판매중",
+   "launchDate": "2026-11-16",
+   "updatedAt": "2026-11-16",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "암 주요치료비",
+     "trigger": "암 치료비 중심 보장",
+     "amount": "예시 2,000만원"
+    },
+    {
+     "name": "기타피부암·갑상선암 주요치료비",
+     "trigger": "",
+     "amount": "예시 400만원"
+    },
+    {
+     "name": "계속받는 표적항암약물허가치료비",
+     "trigger": "",
+     "amount": "예시 5,000만원"
+    },
+    {
+     "name": "계속받는 항암방사선약물치료비",
+     "trigger": "",
+     "amount": "예시 100만원"
+    },
+    {
+     "name": "보험료 예시",
+     "trigger": "40세 남성, 암진단비 100만원·유사암 20만원 등 위 조합",
+     "amount": "월 2만원대"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-16",
+     "summary": "보도 (DB손보 첫 인터넷 전용 미니암보험, 기존 암보험 가입자도 추가 가입 가능)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "미니암",
+    "인터넷",
+    "표적항암"
+   ],
+   "source": "https://sateconomy.co.kr/news/view/1065591912009929",
+   "sample": false
+  },
+  {
+   "id": "ty-dasion",
+   "company": "tongyang",
+   "name": "(무)우리WON하는다시온암보험(갱신형)",
+   "category": "암보험(유병자)",
+   "status": "판매중",
+   "launchDate": "2026-11-23",
+   "updatedAt": "2026-11-23",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "15~80세",
+   "period": "10년 또는 20년 (갱신형)",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "4대암 치료이력자 가입",
+     "trigger": "갑상선·대장·위·유방암 치료 이력(최근 5년 내 포함)이 있어도 선택심사형으로 가입, 선택한 암종은 보장 제외",
+     "amount": ""
+    },
+    {
+     "name": "암 진단",
+     "trigger": "가입금액 100% (기타피부암 20%), 가입 후 1년 내 진단 시 50%",
+     "amount": "주계약 최대 3,000만원"
+    },
+    {
+     "name": "치료비 특약",
+     "trigger": "암 진단 후 치료비 보장",
+     "amount": "특약별 최대 500만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-23",
+     "summary": "보도 (더밸류뉴스 2026.11.23, FETV 11.28)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "유병자",
+    "재가입",
+    "갱신형"
+   ],
+   "source": "https://www.thevaluenews.co.kr/news/203529",
+   "sample": false
+  },
+  {
+   "id": "hg-dec-carecare",
+   "company": "hanwhagen",
+   "name": "12월 신규 플랜 — 간병보험(일반고지형)·암/혈전 치료비 플랜",
+   "category": "간병·암 치료비",
+   "status": "판매중",
+   "launchDate": "2026-12-09",
+   "updatedAt": "2026-12-09",
+   "dateLabel": "12월 판매 보도",
+   "version": "",
+   "joinAge": "",
+   "period": "100세 만기(간병), 90·100세 만기",
+   "payPeriod": "20년납 기준",
+   "coverages": [
+    {
+     "name": "간병보험 (일반고지형)",
+     "trigger": "요양병원 외 간병인사용일당 하루 10만원, 요양병원 하루 3만원(180일 한도), 간호간병통합서비스 하루 7만원. 간병인 최소 사용시간 제한 없음",
+     "amount": "40세 남 월 21,021원 / 여 24,034원"
+    },
+    {
+     "name": "여성건강보험4.0 '암 치단비' 플랜",
+     "trigger": "암 치료비 연간 최대 5,000만원, 매년 지급요건 충족 시 10년 누적 최대 5억원",
+     "amount": "40세 여성 월 3,133원"
+    },
+    {
+     "name": "고당지 플러스 간편 '2대 치단비' 플랜",
+     "trigger": "뇌혈관·허혈성심장 혈전치료비 연간 최대 6,000만원, 10년 누적 최대 6억원",
+     "amount": "40세 여성 월 2,297원"
+    },
+    {
+     "name": "암(4대유사암 제외)복합치료생활비",
+     "trigger": "4가지 치료 중 충족 개수에 따라 1,000만원~연 최대 5,000만원",
+     "amount": "40세 남 월 19,440원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-12-09",
+     "summary": "12월 판매 보도 (보험저널 2026.12.9 — 상품명이 기사에 없어 플랜 이름으로 기재)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "간병",
+    "가격",
+    "혈전",
+    "암치료비"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=34225",
+   "sample": false
+  },
+  {
+   "id": "hd-travelpass",
+   "company": "hyundai",
+   "name": "트래블패스365 해외여행보험",
+   "category": "여행보험(다이렉트)",
+   "status": "판매중",
+   "launchDate": "2026-11-02",
+   "updatedAt": "2026-11-02",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "1년",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "1년 무제한 여행 보장",
+     "trigger": "한 번 가입으로 1년간 해외여행 횟수 제한 없이 자동 보장, 1회 여행당 최대 31일",
+     "amount": ""
+    },
+    {
+     "name": "보장 항목",
+     "trigger": "해외 상해·질병 치료비, 휴대품 손해, 항공기·수하물 지연 비용",
+     "amount": ""
+    },
+    {
+     "name": "동반 가입",
+     "trigger": "가족·동반인이 다른 시기에 출국해도 각각 보장",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-02",
+     "summary": "출시 발표 (데일리안 2026.11.2)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "해외여행",
+    "연간",
+    "다이렉트"
+   ],
+   "source": "https://www.dailian.co.kr/news/view/1709763",
+   "sample": false
+  },
+  {
+   "id": "db-manitto",
+   "company": "db",
+   "name": "마니&또 통합순환계",
+   "category": "건강보험(순환계)",
+   "status": "판매중",
+   "launchDate": "2026-11-11",
+   "updatedAt": "2026-11-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "뇌·심장 진단비",
+     "trigger": "뇌혈관·허혈성심장질환, 뇌졸중·급성심근경색증 진단비",
+     "amount": "각 500만원"
+    },
+    {
+     "name": "특정3대질환(부정맥) 진단비",
+     "trigger": "",
+     "amount": "500만원"
+    },
+    {
+     "name": "체증 기능",
+     "trigger": "일부 보장금액이 10년 후 2배",
+     "amount": ""
+    },
+    {
+     "name": "순환계통합치료비",
+     "trigger": "",
+     "amount": "연 최대 1억2,000만원"
+    },
+    {
+     "name": "통합보장 설계",
+     "trigger": "순환계통합보장 최대 2억5,000만원 설계, 피보험자당 1건",
+     "amount": "최저 보험료 7,000원 (41세 이상 1만원)"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-11",
+     "summary": "보도 (보험저널 2026.11.11)"
+    }
+   ],
+   "standards": [
+    "std-sangbeop"
+   ],
+   "tags": [
+    "부정맥",
+    "뇌혈관",
+    "심장",
+    "체증"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33861",
+   "sample": false
+  },
+  {
+   "id": "hg-godangjiplus",
+   "company": "hanwhagen",
+   "name": "3.10.5 고당지플러스 초경증 간편보험",
+   "category": "간편(유병자)보험",
+   "status": "판매중",
+   "launchDate": "2026-11-09",
+   "updatedAt": "2026-11-09",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "고당지 할인",
+     "trigger": "고혈압·당뇨·고지혈증 고지요건 충족 시 기존 상품 대비 보험료 약 18.3% 인하, 뇌·심혈관 요건까지 충족 시 약 18.9%",
+     "amount": "-18.3~18.9%"
+    },
+    {
+     "name": "암통합복합치료생활비",
+     "trigger": "치료 유형별 지급요건 충족 시 10년간",
+     "amount": "최대 12억원"
+    },
+    {
+     "name": "뇌·심장 진단+혈전치료",
+     "trigger": "질환별 최대 4,000만원",
+     "amount": "합산 최대 8,000만원"
+    },
+    {
+     "name": "간병인지원입원생활비",
+     "trigger": "간병인 신청 시 24시간 내 지원 서비스",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-09",
+     "summary": "출시 발표 (보험저널 2026.11.11 (출시 11월 9일))"
+    }
+   ],
+   "standards": [
+    "std-sangbeop",
+    "std-cancer"
+   ],
+   "tags": [
+    "고당지",
+    "간편",
+    "초경증"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33861",
+   "sample": false
+  },
+  {
+   "id": "hg-teacher",
+   "company": "hanwhagen",
+   "name": "교직원 전용 플랜 (시그니처여성건강보험·한아름종합보험)",
+   "category": "교직원 특화",
+   "status": "판매중",
+   "launchDate": "2026-11-02",
+   "updatedAt": "2026-11-02",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "교육활동 침해피해발생금",
+     "trigger": "교육청 신고서 제출 단계부터 보장, 교권보호위원회 침해 인정 시",
+     "amount": "최대 390만원"
+    },
+    {
+     "name": "변호사선임비용",
+     "trigger": "아동학대 형사소송·교원소청",
+     "amount": ""
+    },
+    {
+     "name": "특정 정신질환",
+     "trigger": "우울증·공황장애·PTSD 진단 및 약물치료",
+     "amount": "최대 300만원"
+    },
+    {
+     "name": "방학 중 사고",
+     "trigger": "1·2·7·8월 사고의 상해후유장해·골절·화상",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-02",
+     "summary": "보도 (세계타임즈(sateconomy) 2026.11.2)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "교권",
+    "교사",
+    "정신질환"
+   ],
+   "source": "https://sateconomy.co.kr/news/view/1065589989841429",
+   "sample": false
+  },
+  {
+   "id": "hana-dementia",
+   "company": "hana",
+   "name": "무배당 하나더넥스트 치매플러스보험",
+   "category": "치매보험",
+   "status": "판매중",
+   "launchDate": "2026-11-01",
+   "updatedAt": "2026-11-01",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "치매통합치료비 (신설)",
+     "trigger": "검사·치료·입원·통원·장기요양 통합",
+     "amount": ""
+    },
+    {
+     "name": "치매 검사",
+     "trigger": "급여 치매감별검사비 최대 100만원, CT·MRI·PET 연간 최대 30만원",
+     "amount": ""
+    },
+    {
+     "name": "치료제·통원·입원",
+     "trigger": "특정 치매치료제 처방비 최대 60만원, 통원 1일 2만원, 입원일당 1일 10만원",
+     "amount": ""
+    },
+    {
+     "name": "전문재활치료",
+     "trigger": "입원·통원 합산 연 10회",
+     "amount": "회당 최대 5만원"
+    },
+    {
+     "name": "장기요양",
+     "trigger": "1~5등급 시설급여 월 최대 100만원, 재가급여 월 최대 50만원. 체증형 선택 시 납입 완료 후 진단 시 진단비 2배",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-01",
+     "summary": "출시 발표 (세계타임즈 2026.11.2, FETV 11.7, 보험저널 11.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "치매",
+    "재활",
+    "장기요양"
+   ],
+   "source": "https://sateconomy.co.kr/news/view/1065589989841429",
+   "sample": false
+  },
+  {
+   "id": "linafire-home",
+   "company": "linafire",
+   "name": "무배당 우리집지킴이보험",
+   "category": "주택화재보험",
+   "status": "판매중",
+   "launchDate": "2026-11-11",
+   "updatedAt": "2026-11-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "급배수설비 누출손해",
+     "trigger": "60일 면책",
+     "amount": "최대 1,000만원"
+    },
+    {
+     "name": "가족일상생활중배상책임",
+     "trigger": "누수사고 90일 면책",
+     "amount": "최대 1억원"
+    },
+    {
+     "name": "임시거주비",
+     "trigger": "화재·풍수재·지진·대설 피해 시",
+     "amount": "최대 90일"
+    },
+    {
+     "name": "가전제품 고장수리비",
+     "trigger": "식기세척기·의류건조기·로봇청소기 등 20종, 자기부담 2만원",
+     "amount": "연 최대 100만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-11",
+     "summary": "보도 (보험저널 2026.11.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "누수",
+    "가전",
+    "주택"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33861",
+   "sample": false
+  },
+  {
+   "id": "sh-switching",
+   "company": "shinhan",
+   "name": "신한슈퍼SOL라이프스위칭저축보험(무배당)",
+   "category": "저축보험",
+   "status": "판매중",
+   "launchDate": "2026-11-02",
+   "updatedAt": "2026-11-02",
+   "dateLabel": "출시(예정 보도)",
+   "version": "",
+   "joinAge": "",
+   "period": "주계약 100세 만기 (특약 10년)",
+   "payPeriod": "20년납",
+   "coverages": [
+    {
+     "name": "스위칭플랜",
+     "trigger": "가입 시 한 번 인수심사 후, 주계약 가입 10년 뒤부터 추가 심사 없이 보장 특약 선택 (최소 2년 전 신청)",
+     "amount": ""
+    },
+    {
+     "name": "선택 보장",
+     "trigger": "암·뇌출혈·급성심근경색증 진단, 치매, 사망",
+     "amount": ""
+    },
+    {
+     "name": "보험료 재원",
+     "trigger": "계약자적립액 일부로 특약 보험료 일시 납입",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-02",
+     "summary": "출시(예정 보도) (더파워뉴스 2026.10.28, 배타적사용권 신청)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "저축",
+    "스위칭",
+    "슈퍼SOL"
+   ],
+   "source": "https://www.thepowernews.co.kr/view.php?ud=202610281010337343de3f0aa1be_7",
+   "sample": false
+  },
+  {
+   "id": "abl-stable",
+   "company": "abl",
+   "name": "우리원(WON) 스테이블 종신보험(해약환급금 일부지급형)",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-11-08",
+   "updatedAt": "2026-11-08",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "7년납·20년납",
+   "coverages": [
+    {
+     "name": "밸런스플랜 전환",
+     "trigger": "전환 시점부터 매년 총 납입보험료의 10%씩 10년간 인출 한도 증가, 100% 인출해도 가입금액 보장",
+     "amount": ""
+    },
+    {
+     "name": "미전환 시 체증",
+     "trigger": "가입금액에 총 납입보험료의 10%를 10년간 매년 더해 10년 후 '가입금액 100%+납입보험료 100%' 지급",
+     "amount": ""
+    },
+    {
+     "name": "전환 시점",
+     "trigger": "7년납은 10년, 20년납은 20년 경과 시점부터",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-08",
+     "summary": "보도 (FETV 2026.11.8)"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "종신",
+    "인출",
+    "체증"
+   ],
+   "source": "https://www.fetv.co.kr/news/articleView.html?idxno=312861",
+   "sample": false
+  },
+  {
+   "id": "kdb-happywhole",
+   "company": "kdb",
+   "name": "더!행복플러스종신보험(무)",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-11-05",
+   "updatedAt": "2026-11-05",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "10년납 예시",
+   "coverages": [
+    {
+     "name": "사망보험금 체증",
+     "trigger": "가입 1년 후부터 10년간 매년 가입금액의 10%씩 증가",
+     "amount": ""
+    },
+    {
+     "name": "보너스",
+     "trigger": "10년 시점 납입완료보너스, 20년 시점 장기유지보너스 (10년납 기준)",
+     "amount": ""
+    },
+    {
+     "name": "해약환급률 예시",
+     "trigger": "40세 남·1,000만원·10년납",
+     "amount": "10년 102.0% / 20년 140.0%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-05",
+     "summary": "출시 발표 (보험저널 2026.11.11)"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "종신",
+    "체증",
+    "환급률"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33847",
+   "sample": false
+  },
+  {
+   "id": "kdb-annuity",
+   "company": "kdb",
+   "name": "더!행복플러스UP연금보험(보증형)(무) — 개정",
+   "category": "연금보험",
+   "status": "판매중",
+   "launchDate": "2026-11-01",
+   "updatedAt": "2026-11-01",
+   "dateLabel": "개정 출시",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "케어증액연금",
+     "trigger": "중증치매(CDR 3점 이상) 또는 장기요양 1~2등급 시 금액보증연금의 50% 추가 (연금 약 1.5배)",
+     "amount": "+50%"
+    },
+    {
+     "name": "선지급행복자금",
+     "trigger": "선택 비율 최대 30%→40%로 확대",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-01",
+     "summary": "개정 출시 (보험저널 2026.11.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "연금",
+    "치매",
+    "장기요양"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33847",
+   "sample": false
+  },
+  {
+   "id": "dbl-return",
+   "company": "dblife",
+   "name": "백년친구 알차고 행복한 리턴종신보험",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-11-11",
+   "updatedAt": "2026-11-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "중도인출",
+     "trigger": "총납입보험료 100%까지 인출해도 주계약 가입금액 100% 사망보험금 보장",
+     "amount": ""
+    },
+    {
+     "name": "미인출 시",
+     "trigger": "사망보험금 체증액과 유지보너스 적립액 추가",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-11",
+     "summary": "보도 (보험저널 2026.11.11)"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "종신",
+    "인출"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33847",
+   "sample": false
+  },
+  {
+   "id": "dbl-335",
+   "company": "dblife",
+   "name": "간편한(335) 내가고른건강보험(갱신형) — 한도 확대",
+   "category": "간편(유병자)보험",
+   "status": "판매중",
+   "launchDate": "2026-11-11",
+   "updatedAt": "2026-11-11",
+   "dateLabel": "개정 보도",
+   "version": "",
+   "joinAge": "최대 85세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "뇌·심장 진단특약 한도",
+     "trigger": "뇌혈관질환·허혈성심장질환 진단특약 가입한도 각각",
+     "amount": "1,000만→2,000만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-11",
+     "summary": "개정 보도 (보험저널 2026.11.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "간편",
+    "뇌혈관",
+    "갱신형"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33847",
+   "sample": false
+  },
+  {
+   "id": "ty-healthplus",
+   "company": "tongyang",
+   "name": "(무)우리WON하는건강플러스종신보험",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-11-08",
+   "updatedAt": "2026-11-08",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "10년납",
+   "coverages": [
+    {
+     "name": "납입면제 선택",
+     "trigger": "암납입면제형 또는 2대질환(뇌출혈·급성심근경색증) 납입면제형",
+     "amount": ""
+    },
+    {
+     "name": "건강플러스 보장 서비스",
+     "trigger": "납입면제 없이 완납하면 암 또는 특정 순환계질환 핵심치료를 100세까지 보장",
+     "amount": ""
+    },
+    {
+     "name": "사망보험금 체증",
+     "trigger": "가입 5년 후부터 5년간 매년 가입금액의 20%씩",
+     "amount": "최대 200%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-08",
+     "summary": "보도 (FETV 2026.11.8, 보험저널 11.11)"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "종신",
+    "납입면제"
+   ],
+   "source": "https://www.fetv.co.kr/news/articleView.html?idxno=313077",
+   "sample": false
+  },
+  {
+   "id": "lina-brain",
+   "company": "lina",
+   "name": "(무)라이나브레인케어간편건강보험(해약환급금미지급형Ⅱ)",
+   "category": "간편(유병자)보험",
+   "status": "판매중",
+   "launchDate": "2026-11-11",
+   "updatedAt": "2026-11-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "신경계 단계별 진단비",
+     "trigger": "손목터널증후군 등 신경계질환부터 파킨슨병·알츠하이머병 등 중증까지",
+     "amount": "통합진단 각 최대 1,000만원"
+    },
+    {
+     "name": "치매·파킨슨 이후",
+     "trigger": "장기요양등급별 진단비와 생활자금",
+     "amount": ""
+    },
+    {
+     "name": "간편심사",
+     "trigger": "3·2·5 간편심사",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-11",
+     "summary": "보도 (보험저널 2026.11.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "신경계",
+    "파킨슨",
+    "치매",
+    "간편"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33847",
+   "sample": false
+  },
+  {
+   "id": "nhlife-twostep",
+   "company": "nhlife",
+   "name": "투스텝NH종신보험 (판매 재개)",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-11-11",
+   "updatedAt": "2026-11-11",
+   "dateLabel": "판매 재개 보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "10년납·12년납",
+   "coverages": [
+    {
+     "name": "투스텝 납입",
+     "trigger": "후반기 월보험료의 20%만 납입 (10년납: 전반 5년·후반 5년)",
+     "amount": "후반 -80%"
+    },
+    {
+     "name": "해약환급률",
+     "trigger": "10년 시점, 40세 일반·1,000만원 기준 남 117.1%·여 117.5%",
+     "amount": "최대 117.7%"
+    },
+    {
+     "name": "노후 전환",
+     "trigger": "완납 후 노후자금설계전환특약Ⅱ로 행복자금·생활자금",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-11",
+     "summary": "판매 재개 보도 (보험저널 2026.11.11)"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "종신",
+    "환급률"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33847",
+   "sample": false
+  },
+  {
+   "id": "metlife-varrich",
+   "company": "metlife",
+   "name": "무배당 메트라이프 변액리치정기보험",
+   "category": "변액 정기보험",
+   "status": "판매중",
+   "launchDate": "2026-11-11",
+   "updatedAt": "2026-11-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "펀드",
+     "trigger": "30개 변액펀드, 주식형 최대 100% 편입, 추가납입·중도인출",
+     "amount": ""
+    },
+    {
+     "name": "전환",
+     "trigger": "7년 이상 유지 시 원화연금·달러연금·달러저축·종신·변액적립 5가지로 전환",
+     "amount": ""
+    },
+    {
+     "name": "추가 사망보장",
+     "trigger": "기본보험기간 만료 시 적립액이 남아 있으면 15년간",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-11-11",
+     "summary": "보도 (보험저널 2026.11.11)"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "변액",
+    "정기",
+    "전환"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=33847",
+   "sample": false
+  },
+  {
+   "id": "nhfire-smallfire",
+   "company": "nhfire",
+   "name": "NH제조소상공인화재보험",
+   "category": "화재보험",
+   "status": "판매중",
+   "launchDate": "2026-10-28",
+   "updatedAt": "2026-10-28",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "3대 피해 보장",
+     "trigger": "화재손해, 화재 배상책임, 화재 벌금",
+     "amount": ""
+    },
+    {
+     "name": "화재손해 통합한도",
+     "trigger": "건물·시설·기계를 하나로 묶어 한도 내 손해액 보상 (업계 최초)",
+     "amount": "최대 1억원"
+    },
+    {
+     "name": "무심사 인수",
+     "trigger": "전 업종·전 건물",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-10-28",
+     "summary": "보도 (메트로신문 2026.10.28, 소상공인시장진흥공단 협약)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "소상공인",
+    "화재",
+    "배상책임"
+   ],
+   "source": "https://www.metroseoul.co.kr/article/20261028500271",
+   "sample": false
+  },
+  {
+   "id": "nhlife-cancerwhole",
+   "company": "nhlife",
+   "name": "건강채움 NH암종신보험",
+   "category": "종신보험(암)",
+   "status": "판매중",
+   "launchDate": "2026-10-03",
+   "updatedAt": "2026-10-03",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "일반 15~70세, 간편 20~70세",
+   "period": "",
+   "payPeriod": "10년·15년",
+   "coverages": [
+    {
+     "name": "암 선지급",
+     "trigger": "일반암 진단 시 주계약 가입금액 100% 선지급",
+     "amount": "100%"
+    },
+    {
+     "name": "리필 사망보험금",
+     "trigger": "사망 시 가입금액 100% 다시 지급",
+     "amount": "합산 200%"
+    },
+    {
+     "name": "특약",
+     "trigger": "유방·전립선암 50%, 소액암 10%",
+     "amount": ""
+    },
+    {
+     "name": "건강축하 보너스",
+     "trigger": "납입기간 중 일반암 미진단 시 적립, 인출 가능",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-10-03",
+     "summary": "보도 (FETV 2026.10.3)"
+    }
+   ],
+   "standards": [
+    "std-life",
+    "std-cancer"
+   ],
+   "tags": [
+    "암",
+    "종신",
+    "리필"
+   ],
+   "source": "https://www.fetv.co.kr/news/articleView.html?idxno=311096",
+   "sample": false
+  },
+  {
+   "id": "hklife-flex",
+   "company": "hklife",
+   "name": "(무)플렉스 리턴100종신보험",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-10-17",
+   "updatedAt": "2026-10-17",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "보험료 연동 페이백",
+     "trigger": "납입 보험료를 노후에 매월 돌려받는 구조 (업계 최초), 만 65세와 납입완료 연령 중 늦은 시점부터",
+     "amount": ""
+    },
+    {
+     "name": "라이프밸런스형",
+     "trigger": "환급금만큼 사망보험금 감소, 남은 사망보장 종신 유지",
+     "amount": ""
+    },
+    {
+     "name": "프리미엄보장형",
+     "trigger": "환급 중에도 사망보험금 차감 없음",
+     "amount": ""
+    },
+    {
+     "name": "물가연동 할인",
+     "trigger": "체증률 5%에서 물가상승률을 뺀 만큼 할인 (목표 2% 기준 3%)",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-10-17",
+     "summary": "보도 (FETV 2026.10.17, 배타적사용권 3개월×2건 (메트로 9.2))"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "종신",
+    "페이백",
+    "배타적사용권"
+   ],
+   "source": "https://www.fetv.co.kr/news/articleView.html?idxno=311781",
+   "sample": false
+  },
+  {
+   "id": "kl-myplan2",
+   "company": "kyobo",
+   "name": "교보마이플랜건강보험Ⅱ(무배당) — 개정",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-09-02",
+   "updatedAt": "2026-09-02",
+   "dateLabel": "개정 출시",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "80 Plus 100 특약 (신규)",
+     "trigger": "3대질병 만기연장전환형",
+     "amount": ""
+    },
+    {
+     "name": "80 Up 100 특약 (신규)",
+     "trigger": "3대질병 체증형",
+     "amount": ""
+    },
+    {
+     "name": "치료 특약 강화",
+     "trigger": "특정표적방사선, 항암중입자방사선, 비급여암치료, 암로봇수술, 급여뇌졸중집중치료실, 혈전용해치료, 상급종합병원 주요치료 등",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-02",
+     "summary": "개정 출시 (메트로신문 2026.9.2)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "3대질병",
+    "중입자",
+    "고령"
+   ],
+   "source": "https://www.metroseoul.co.kr/article/20260902500256",
+   "sample": false
+  },
+  {
+   "id": "hl-healthwhole",
+   "company": "hanwhalife",
+   "name": "건강더한종신보험",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-09-09",
+   "updatedAt": "2026-09-09",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "7년납",
+   "coverages": [
+    {
+     "name": "환급률",
+     "trigger": "7년납 완납 시점",
+     "amount": "100%"
+    },
+    {
+     "name": "사망보험금 체증",
+     "trigger": "3년 이후 5년간 매년 20%씩",
+     "amount": "최대 200%"
+    },
+    {
+     "name": "암 납입면제·진단금",
+     "trigger": "암 진단 시 납입면제 및 가입금액 지급 (유방암·전립선암 포함, 초기갑상선암·기타피부암 제외)",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-09",
+     "summary": "출시 발표 (보험저널 2026.9.4 (9일 출시 예정))"
+    }
+   ],
+   "standards": [
+    "std-life",
+    "std-cancer"
+   ],
+   "tags": [
+    "종신",
+    "환급률",
+    "암"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32907",
+   "sample": false
+  },
+  {
+   "id": "nhlife-vessel",
+   "company": "nhlife",
+   "name": "혈관튼튼NH건강보험",
+   "category": "건강보험(순환계)",
+   "status": "판매중",
+   "launchDate": "2026-09-01",
+   "updatedAt": "2026-09-01",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "PET·CT 검사",
+     "trigger": "종합형 기준 연 1회",
+     "amount": "10만원"
+    },
+    {
+     "name": "혈전용해·급여 혈전제거술",
+     "trigger": "연 1회",
+     "amount": "1,500만원"
+    },
+    {
+     "name": "중환자실 치료",
+     "trigger": "종합병원 연 1회",
+     "amount": "800만원"
+    },
+    {
+     "name": "재활치료",
+     "trigger": "급여 특정순환계질환, 연 15회",
+     "amount": "1일 2만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-01",
+     "summary": "출시 발표 (보험저널 2026.9.4, 355간편가입형Ⅱ 추가)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "순환계",
+    "혈전",
+    "재활"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32907",
+   "sample": false
+  },
+  {
+   "id": "lina-dental5",
+   "company": "lina",
+   "name": "(무)THE건강한치아보험Ⅴ(리셋형)(갱신형)",
+   "category": "치아보험",
+   "status": "판매중",
+   "launchDate": "2026-09-04",
+   "updatedAt": "2026-09-04",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "5년 만기 5~75세 / 10년 만기 0~70세",
+   "period": "5년 또는 10년 (갱신형)",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "리셋형 보존치료",
+     "trigger": "연간 최대보장금액을 매년 새로 설정, 리셋1형 100만원 / 리셋2형 200만원",
+     "amount": ""
+    },
+    {
+     "name": "보존치료 예시 (리셋2형)",
+     "trigger": "금·도재 30만원, 아말감 1만원, 크라운 40만원",
+     "amount": ""
+    },
+    {
+     "name": "보철치료",
+     "trigger": "연 100·200·300만원 중 선택, 리셋형300 기준 임플란트 연 2개 개당 100만원·틀니 100만원",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-04",
+     "summary": "보도 (보험저널 2026.9.4)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "치아",
+    "임플란트",
+    "리셋"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32907",
+   "sample": false
+  },
+  {
+   "id": "ty-treat",
+   "company": "tongyang",
+   "name": "(무)우리WON하는든든치료비보험",
+   "category": "건강보험(치료비)",
+   "status": "판매중",
+   "launchDate": "2026-09-04",
+   "updatedAt": "2026-09-04",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "15~75세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "검사",
+     "trigger": "MRI·CT 각 연 1회",
+     "amount": "5만원"
+    },
+    {
+     "name": "수술 (전신마취 3시간 이상)",
+     "trigger": "종합병원 / 상급종합병원",
+     "amount": "최대 300만원 / 700만원"
+    },
+    {
+     "name": "중환자실·저체온치료",
+     "trigger": "",
+     "amount": "최대 500만원 / 700만원"
+    },
+    {
+     "name": "재활치료",
+     "trigger": "연 최대 15회",
+     "amount": "회당 최대 7만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-04",
+     "summary": "보도 (보험저널 2026.9.4, 슬림·밸런스·플러스형)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "치료비",
+    "수술",
+    "재활"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32907",
+   "sample": false
+  },
+  {
+   "id": "im-activecare",
+   "company": "imlife",
+   "name": "iM Active Care(액티브 케어) 치매간병보험",
+   "category": "치매·간병보험",
+   "status": "판매중",
+   "launchDate": "2026-09-04",
+   "updatedAt": "2026-09-04",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "장기요양 복합재가급여(3개 이상) 특약",
+     "trigger": "대표 담보",
+     "amount": ""
+    },
+    {
+     "name": "재가급여",
+     "trigger": "재가급여 이용에 따라 매월",
+     "amount": "최대 100만원"
+    },
+    {
+     "name": "요양병원 입원일당",
+     "trigger": "장기요양 1~5등급 또는 1~3등급 판정자",
+     "amount": ""
+    },
+    {
+     "name": "플랜",
+     "trigger": "iM 올케어 플랜(검사~장례), 요양시설 케어 플랜 / 특약 32종",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-04",
+     "summary": "보도 (보험저널 2026.9.4)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "치매",
+    "장기요양",
+    "재가"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32907",
+   "sample": false
+  },
+  {
+   "id": "mz-dementiacare",
+   "company": "meritz",
+   "name": "안심되는 치매간병보험",
+   "category": "치매·간병보험",
+   "status": "판매중",
+   "launchDate": "2026-09-07",
+   "updatedAt": "2026-09-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "장기요양 통합치료비",
+     "trigger": "1~5등급 대상, 검사·수술·투석·ECMO·중환자실·재활 등",
+     "amount": "연 최대 1,500만원"
+    },
+    {
+     "name": "납입면제",
+     "trigger": "장기요양 1~4등급 판정 시",
+     "amount": ""
+    },
+    {
+     "name": "표적치매 허가약물치료비",
+     "trigger": "레켐비 등, 예시 3·7·13·19회차 500·1000·500·500만원",
+     "amount": "총 2,500만원"
+    },
+    {
+     "name": "간병인 지원",
+     "trigger": "치매 주요질환 입원 시 일반병원·요양병원",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-07",
+     "summary": "보도 (보험저널 2026.9.7)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "치매",
+    "레켐비",
+    "장기요양"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32928",
+   "sample": false
+  },
+  {
+   "id": "db-severecare",
+   "company": "db",
+   "name": "나에게맞춘 중증케어 간편",
+   "category": "간편(유병자)보험",
+   "status": "판매중",
+   "launchDate": "2026-09-07",
+   "updatedAt": "2026-09-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "가입 문턱",
+     "trigger": "암·뇌·심 치료종결 후 1년 경과 시 가입 가능 여부 확인",
+     "amount": ""
+    },
+    {
+     "name": "암 유병자형",
+     "trigger": "뇌혈관·허혈성심장질환 진단비",
+     "amount": "최대 2,000만원"
+    },
+    {
+     "name": "뇌·심 유병자형",
+     "trigger": "암진단비",
+     "amount": "최대 5,000만원"
+    },
+    {
+     "name": "간병·수술",
+     "trigger": "간병인일당 최대 15만원, 질병 1~5종 수술 최대 1,000만원",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-07",
+     "summary": "보도 (보험저널 2026.9.7)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "유병자",
+    "간편",
+    "중증"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32928",
+   "sample": false
+  },
+  {
+   "id": "db-goldencare",
+   "company": "db",
+   "name": "참좋은 골든케어보험",
+   "category": "상해보험(근골격계)",
+   "status": "판매중",
+   "launchDate": "2026-09-07",
+   "updatedAt": "2026-09-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "상해 MRI·CT",
+     "trigger": "급여 검사지원비 각 연 1회",
+     "amount": ""
+    },
+    {
+     "name": "근골격계 주요치료비",
+     "trigger": "연 1회 경증·중등증·중증",
+     "amount": "30만·50만·100만원"
+    },
+    {
+     "name": "카티스템 치료",
+     "trigger": "중증 무릎관절손상 후 최초 1회",
+     "amount": "500만원"
+    },
+    {
+     "name": "수술 담보",
+     "trigger": "6대 인공관절, 추간판탈출증, 척추상해수술 등",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-07",
+     "summary": "보도 (보험저널 2026.9.7)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "근골격계",
+    "관절",
+    "카티스템"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32928",
+   "sample": false
+  },
+  {
+   "id": "nh-heaarim",
+   "company": "nhfire",
+   "name": "NH 뉴헤아림 3.10.10 건강 / 헤아림 3.10.5 고당지 건강",
+   "category": "간편(유병자)보험",
+   "status": "판매중",
+   "launchDate": "2026-09-07",
+   "updatedAt": "2026-09-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "20~80세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "3.10.5 고당지",
+     "trigger": "고혈압·당뇨·이상지질혈증 5년 이력 고지 추가, 보험료 5만원 초과분 10% 고액 할인",
+     "amount": ""
+    },
+    {
+     "name": "암레디 플랜 (3.10.10)",
+     "trigger": "일반암 6,000만원, 전립선암 5,000만원, 갑상선암 3,400만원, 중입자 관련 7,000만원",
+     "amount": ""
+    },
+    {
+     "name": "71~80세",
+     "trigger": "일반암 5,000만원, 전립선암 4,500만원, 갑상선암 2,100만원",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-07",
+     "summary": "보도 (보험저널 2026.9.7)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "간편",
+    "고당지",
+    "고령"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32928",
+   "sample": false
+  },
+  {
+   "id": "hk-nextplus",
+   "company": "heungkuk",
+   "name": "흥Good Next 더플러스 종합보험 — 만기 후 재가입",
+   "category": "종합보험",
+   "status": "판매중",
+   "launchDate": "2026-09-07",
+   "updatedAt": "2026-09-07",
+   "dateLabel": "기능 추가 보도",
+   "version": "",
+   "joinAge": "",
+   "period": "80세 또는 90세 만기",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "만기 후 재가입",
+     "trigger": "80·90세 만기 후 무심사로 100세까지 재가입",
+     "amount": ""
+    },
+    {
+     "name": "고당지 3.10.5",
+     "trigger": "60세 여성 예시: 고혈압·당뇨·고지혈증 모두 없으면 최대 10%, 뇌·심혈관까지 없으면 최대 13% 할인",
+     "amount": ""
+    },
+    {
+     "name": "간편 가입연령 확대",
+     "trigger": "20~90세 → 15~90세",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-09-07",
+     "summary": "기능 추가 보도 (보험저널 2026.9.7)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "재가입",
+    "고당지"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=32928",
+   "sample": false
+  },
+  {
+   "id": "db-healthier",
+   "company": "db",
+   "name": "건강할수록 든든 종합보험",
+   "category": "종합보험(갱신형)",
+   "status": "판매중",
+   "launchDate": "2026-06-09",
+   "updatedAt": "2026-06-09",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "15~60세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "건강관리 자동연장",
+     "trigger": "최초 갱신 시점까지 중대질환과 고혈압·당뇨·고지혈증·통풍이 없으면 추가 보험료 없이 100세까지 연장",
+     "amount": ""
+    },
+    {
+     "name": "보험료",
+     "trigger": "예시 기준 기존 세만기 상품보다",
+     "amount": "약 -41%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-06-09",
+     "summary": "보도 (보험저널 2026.6.9, 배타적사용권 2건 신청)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "갱신형",
+    "자동연장",
+    "고고당통"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31811",
+   "sample": false
+  },
+  {
+   "id": "nhfire-1040",
+   "company": "nhfire",
+   "name": "NH5.N.5굿플러스건강보험(1040형)",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-06-09",
+   "updatedAt": "2026-06-09",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "10~40세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "무사고 전환 할인",
+     "trigger": "1년마다 평균 6%, 최고 30% 전후 (9월 15년 구간 추가)",
+     "amount": ""
+    },
+    {
+     "name": "간호·간병통합 일당",
+     "trigger": "업계 누적 제한 없이 단독 가입 (5세대 실손 대응)",
+     "amount": ""
+    },
+    {
+     "name": "심혈관 특정질환 진단비",
+     "trigger": "부정맥(I49) 포함",
+     "amount": "1,000만원"
+    },
+    {
+     "name": "주요치료 생활비 플랜 (9월)",
+     "trigger": "갑상선암 최대 1억원, 10대 주요암 9,500만원, 일반암 8,500만원",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-06-09",
+     "summary": "보도 (보험저널 2026.6.9·9.7)"
+    }
+   ],
+   "standards": [
+    "std-silson"
+   ],
+   "tags": [
+    "1040",
+    "무사고",
+    "간병"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31811",
+   "sample": false
+  },
+  {
+   "id": "kb-drone",
+   "company": "kb",
+   "name": "KB드론배상책임보험 (개인용)",
+   "category": "배상책임보험",
+   "status": "판매중",
+   "launchDate": "2026-06-09",
+   "updatedAt": "2026-06-09",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "하루 가입",
+     "trigger": "특정일 하루, 배상책임 보상 한도",
+     "amount": "최대 5억원 / 약 1만원"
+    },
+    {
+     "name": "연간 플랜",
+     "trigger": "",
+     "amount": "보험료 5만~13만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-06-09",
+     "summary": "보도 (보험저널 2026.6.9)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "드론",
+    "레저",
+    "배상책임"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31811",
+   "sample": false
+  },
+  {
+   "id": "kb-healthcareplus",
+   "company": "kb",
+   "name": "KB 헬스케어+ 건강보험",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-06-15",
+   "updatedAt": "2026-06-15",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "15~70세",
+   "period": "80·90세 만기 (전환 시 110세)",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "스텝업 3대 질병 진단비",
+     "trigger": "암(유사암 제외)·뇌·심장질환이 연이어 발생하면 보장금액 단계적 증가",
+     "amount": ""
+    },
+    {
+     "name": "세만기 계약전환",
+     "trigger": "80·90세 만기 후 최대 110세까지",
+     "amount": ""
+    },
+    {
+     "name": "건강지원금",
+     "trigger": "납입 완료 후 납입면제 사유 없으면 지급, 만기까지 중증질환 없으면 추가",
+     "amount": ""
+    },
+    {
+     "name": "건강관리 서비스",
+     "trigger": "KB오케어 앱, 진료예약·간호사 동행, 간병인, 퇴원 후 가사도우미",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-06-15",
+     "summary": "출시 발표 (헤럴드 2026.6.14 (15일 발표))"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "스텝업",
+    "헬스케어",
+    "110세"
+   ],
+   "source": "https://www.heraldk.com/article/2026061417422175241",
+   "sample": false
+  },
+  {
+   "id": "db-olapet",
+   "company": "db",
+   "name": "올라! 펫보험 (이마트 몰리스 전용)",
+   "category": "펫보험",
+   "status": "판매중",
+   "launchDate": "2026-06-11",
+   "updatedAt": "2026-06-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "가입·보장 기간",
+     "trigger": "최대 만 12세 가입, 갱신으로 20세까지",
+     "amount": ""
+    },
+    {
+     "name": "보험료",
+     "trigger": "",
+     "amount": "월 1만원대"
+    },
+    {
+     "name": "판매 채널",
+     "trigger": "이마트 반려동물 브랜드 몰리스 매장 (유통 채널 전용 펫보험 업계 첫 시도)",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-06-11",
+     "summary": "보도 (디지털데일리 2026.6.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "펫",
+    "반려동물",
+    "이마트"
+   ],
+   "source": "https://www.ddaily.co.kr/page/view/2026061109572988305",
+   "sample": false
+  },
+  {
+   "id": "kl-balance",
+   "company": "kyobo",
+   "name": "교보밸런스건강보험(무배당)",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-06-18",
+   "updatedAt": "2026-06-18",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "15~50세",
+   "period": "100세 만기",
+   "payPeriod": "10·15·20·25·30년납",
+   "coverages": [
+    {
+     "name": "3대 질병 집중",
+     "trigger": "암·뇌혈관·허혈심장, 부정맥·심부전 등 순환계로 확대",
+     "amount": ""
+    },
+    {
+     "name": "암 주요치료비 특약",
+     "trigger": "암수술·항암방사선·항암약물, 최대 10년",
+     "amount": ""
+    },
+    {
+     "name": "라이프밸런스보장보너스",
+     "trigger": "납입 완료 후 사망보장 강화, 납입기간이 길수록 확대",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-06-18",
+     "summary": "보도 (한경매거진 2026.6.18)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "3040",
+    "저해지",
+    "3대질병"
+   ],
+   "source": "https://magazine.hankyung.com/business/article/202606119438b",
+   "sample": false
+  },
+  {
+   "id": "mz-mom",
+   "company": "meritz",
+   "name": "(무)메리츠 내Mom같은 어린이보험",
+   "category": "어린이보험",
+   "status": "판매중",
+   "launchDate": "2026-06-18",
+   "updatedAt": "2026-06-18",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "태아~15세",
+   "period": "최대 100세",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "다질병 보장",
+     "trigger": "암(유사암 제외), 뇌혈관, 허혈성심장, 양성뇌종양, 중대재생불량성빈혈, 만성당뇨합병증",
+     "amount": ""
+    },
+    {
+     "name": "납입면제",
+     "trigger": "해당 질환 진단 또는 50% 이상 후유장해 시",
+     "amount": ""
+    },
+    {
+     "name": "출산·육아 지원",
+     "trigger": "출산(1년 이내)·육아휴직 시 1년간 보험료 2% 할인, 납부·대출이자 최대 1년 유예",
+     "amount": "-2%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-06-18",
+     "summary": "보도 (한경매거진 2026.6.18)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "어린이",
+    "태아",
+    "육아"
+   ],
+   "source": "https://magazine.hankyung.com/business/article/202606119438b",
+   "sample": false
+  },
+  {
+   "id": "sf-simple",
+   "company": "samsungfire",
+   "name": "The!심플한보장",
+   "category": "맞춤형 미니보험",
+   "status": "판매중",
+   "launchDate": "2026-06-18",
+   "updatedAt": "2026-06-18",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "주제별 보장 묶음",
+     "trigger": "환절기 호흡기, 골절, 치아 치료 등 필요한 담보만 선택",
+     "amount": ""
+    },
+    {
+     "name": "항공기 지연·결항 보상(지수형) 특약",
+     "trigger": "귀국편·경유편까지 확대",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-06-18",
+     "summary": "보도 (한경매거진 2026.6.18)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "미니보험",
+    "지수형",
+    "항공기지연"
+   ],
+   "source": "https://magazine.hankyung.com/business/article/202606119438b",
+   "sample": false
+  },
+  {
+   "id": "sl-family",
+   "company": "samsunglife",
+   "name": "삼성 가족대표 건강보험(무배당, 무해약환급금형)",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-05-12",
+   "updatedAt": "2026-05-12",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "가족 결합 할인",
+     "trigger": "형제·자매까지 확대, 가족 1인 중대질병 납입면제 시 다른 가족 할인율",
+     "amount": "5%→10%"
+    },
+    {
+     "name": "암치료 초기집중보장",
+     "trigger": "비급여 암치료 1~3년차 300%, 4~5년차 200%, 6~10년차 100%",
+     "amount": ""
+    },
+    {
+     "name": "생활밀착 특약 6종",
+     "trigger": "응급실 내원, 독감, 깁스 등",
+     "amount": ""
+    },
+    {
+     "name": "7080+ 특약 16종",
+     "trigger": "70·80세 이후 보장 공백 보완",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-12",
+     "summary": "출시 발표 (보험저널 2026.5.11 (12일 출시))"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "가족",
+    "할인",
+    "7080"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31370",
+   "sample": false
+  },
+  {
+   "id": "sl-3point",
+   "company": "samsunglife",
+   "name": "삼성 3POINT 종신보험",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-05-14",
+   "updatedAt": "2026-05-14",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "10년납 기준",
+   "coverages": [
+    {
+     "name": "사망보험금 체증",
+     "trigger": "10년 후부터 매년 10%씩",
+     "amount": "20년 시점 200%"
+    },
+    {
+     "name": "암 주요치료 종신 보장",
+     "trigger": "수술·약물·방사선 가입금액 10%, 중환자실 5%, 호르몬 1% (연 1회, 종합병원 이상)",
+     "amount": ""
+    },
+    {
+     "name": "치료 시 적립",
+     "trigger": "지급액만큼 사망보험금에도 적립",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-14",
+     "summary": "출시 발표 (보험저널 2026.5.11 (14일 출시))"
+    }
+   ],
+   "standards": [
+    "std-life",
+    "std-cancer"
+   ],
+   "tags": [
+    "종신",
+    "암치료"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31370",
+   "sample": false
+  },
+  {
+   "id": "hl-youngsamo",
+   "company": "hanwhalife",
+   "name": "영사모(0~35) 든든건강플러스보험",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-05-12",
+   "updatedAt": "2026-05-12",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "0~35세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "감액·면책 없음",
+     "trigger": "암·뇌혈관·허혈성심장질환 등 전체 특약 즉시 100% 보장 (일부 치료특약 제외)",
+     "amount": ""
+    },
+    {
+     "name": "주계약 환급률",
+     "trigger": "15세·20년납·일반가입",
+     "amount": "남 99.6% / 여 109.5%"
+    },
+    {
+     "name": "납입면제",
+     "trigger": "9대 질환 및 재해장해 50% 이상",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-12",
+     "summary": "출시 발표 (보험저널 2026.5.11 (12일 출시))"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "청년",
+    "어린이",
+    "면책없음"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31370",
+   "sample": false
+  },
+  {
+   "id": "sh-refill",
+   "company": "shinhan",
+   "name": "신한(간편가입) 리필종신보험",
+   "category": "종신보험(암)",
+   "status": "판매중",
+   "launchDate": "2026-05-07",
+   "updatedAt": "2026-05-07",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "최대 70세",
+   "period": "",
+   "payPeriod": "10년·20년납",
+   "coverages": [
+    {
+     "name": "암 선지급·리필",
+     "trigger": "암 진단 시 가입금액 100% 선지급 후 사망 시 100% 리필, 선지급 없이 사망 시 150%",
+     "amount": ""
+    },
+    {
+     "name": "집중납입형",
+     "trigger": "5년 후 보험료 50% 감소",
+     "amount": ""
+    },
+    {
+     "name": "3대질병 연금전환 특약",
+     "trigger": "연금 수령 중 암·뇌혈관·허혈심장 진단 시 10년간 연금액 3배",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-07",
+     "summary": "출시 발표 (보험저널 2026.5.11 (7일 출시))"
+    }
+   ],
+   "standards": [
+    "std-life",
+    "std-cancer"
+   ],
+   "tags": [
+    "종신",
+    "리필",
+    "간편"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31370",
+   "sample": false
+  },
+  {
+   "id": "ty-7year",
+   "company": "tongyang",
+   "name": "우리WON하는 7년안심종신보험",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-05-11",
+   "updatedAt": "2026-05-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "20년납",
+   "coverages": [
+    {
+     "name": "복리 체증",
+     "trigger": "사망보험금 매년 10% 복리 체증",
+     "amount": "20년 시점 약 611%"
+    },
+    {
+     "name": "7년 환급률",
+     "trigger": "가입나이 무관",
+     "amount": "100%"
+    },
+    {
+     "name": "전환",
+     "trigger": "7년 후 UL종신 전환, 피보험자를 배우자·자녀로 변경",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-11",
+     "summary": "보도 (보험저널 2026.5.11)"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "종신",
+    "체증",
+    "환급률"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31370",
+   "sample": false
+  },
+  {
+   "id": "nhlife-caresafe",
+   "company": "nhlife",
+   "name": "NH올원더풀간병안심요양보험",
+   "category": "간병·요양보험",
+   "status": "판매중",
+   "launchDate": "2026-05-08",
+   "updatedAt": "2026-05-08",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "조립형 설계",
+     "trigger": "요양과 간병 보장을 특약으로 분리",
+     "amount": ""
+    },
+    {
+     "name": "간병 보장 한도",
+     "trigger": "기존 180일에서",
+     "amount": "최대 365일"
+    },
+    {
+     "name": "해약환급금 미지급형 신설",
+     "trigger": "표준형 대비",
+     "amount": "약 -10%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-08",
+     "summary": "출시 발표 (보험저널 2026.5.11 (8일 출시))"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "간병",
+    "요양",
+    "재가"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31370",
+   "sample": false
+  },
+  {
+   "id": "nhlife-sportcare",
+   "company": "nhlife",
+   "name": "운동쏘옥NHe부상케어보험",
+   "category": "상해 미니보험",
+   "status": "판매중",
+   "launchDate": "2026-05-11",
+   "updatedAt": "2026-05-11",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "19~60세",
+   "period": "1년",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "6가지 부상 보장",
+     "trigger": "깁스, 재해골절 치료·수술, 응급실, 아킬레스힘줄·무릎인대파열 수술 등",
+     "amount": ""
+    },
+    {
+     "name": "보험료",
+     "trigger": "1년 1회 납입",
+     "amount": "남 7,000원 / 여 5,500원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-11",
+     "summary": "출시 발표 (보험저널 2026.5.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "운동",
+    "미니보험",
+    "선물하기"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31370",
+   "sample": false
+  },
+  {
+   "id": "dbl-high5",
+   "company": "dblife",
+   "name": "하이파이브(High-5) 암보험",
+   "category": "암보험(생활비)",
+   "status": "판매중",
+   "launchDate": "2026-05-11",
+   "updatedAt": "2026-05-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "70세·80세 만기",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "암 생활비",
+     "trigger": "암 진단 후 생존 시 5년간 매월 확정 지급",
+     "amount": "월 200만원 (전문직 최대 500만원)"
+    },
+    {
+     "name": "암 주요치료비 선지급",
+     "trigger": "70% 선지급",
+     "amount": "최대 700만원"
+    },
+    {
+     "name": "항암복합치료특약",
+     "trigger": "항암약물·방사선을 같은 해 모두 받을 때",
+     "amount": ""
+    },
+    {
+     "name": "만기 연장",
+     "trigger": "납입면제 사유가 없으면 추가 심사 없이 100세까지 연장",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-11",
+     "summary": "보도 (보험저널 2026.5.11)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "암",
+    "생활비"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31370",
+   "sample": false
+  },
+  {
+   "id": "kblife-transit",
+   "company": "kblife",
+   "name": "KB지켜주는 대중교통안심보험",
+   "category": "상해보험(제휴 무료)",
+   "status": "판매중",
+   "launchDate": "2026-05-08",
+   "updatedAt": "2026-05-08",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "19~64세",
+   "period": "1년",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "대중교통 재해사망",
+     "trigger": "항공기·지하철·기차·버스·택시",
+     "amount": "최대 5,000만원"
+    },
+    {
+     "name": "재해장해급여금",
+     "trigger": "장해 지급률에 따라",
+     "amount": "최대 1,500만원"
+    },
+    {
+     "name": "보험료",
+     "trigger": "KB국민은행 전액 부담 (KB달리자적금 가입 고객)",
+     "amount": "무료"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-05-08",
+     "summary": "출시 발표 (보험저널 2026.5.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "대중교통",
+    "무료",
+    "제휴"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=31370",
+   "sample": false
+  },
+  {
+   "id": "kb-young",
+   "company": "kb",
+   "name": "5.10.10 Young플러스 건강보험",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-04-06",
+   "updatedAt": "2026-04-06",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "5~40세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "보험료",
+     "trigger": "건강고지 통과 시 기존 상품 대비",
+     "amount": "최대 약 -25%"
+    },
+    {
+     "name": "출산지원금",
+     "trigger": "가입 1년 후 첫째 50만·둘째 100만·셋째 200만원",
+     "amount": "최대 350만원"
+    },
+    {
+     "name": "대장점막내암",
+     "trigger": "일반암 기준으로 보장",
+     "amount": ""
+    },
+    {
+     "name": "장기유지 할인",
+     "trigger": "3·5년 1%, 10년·완납 2% 추가",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-06",
+     "summary": "보도 (보험저널 2026.4.6)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "청년",
+    "출산",
+    "점막내암"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30915",
+   "sample": false
+  },
+  {
+   "id": "hg-0540",
+   "company": "hanwhagen",
+   "name": "더 건강한 0540 종합보험",
+   "category": "종합보험",
+   "status": "판매중",
+   "launchDate": "2026-04-06",
+   "updatedAt": "2026-04-06",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "5~40세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "납입면제 10종",
+     "trigger": "암, 뇌, 허혈성 질환, 특정양성뇌종양, 중환자실 입원 등",
+     "amount": ""
+    },
+    {
+     "name": "납입지원",
+     "trigger": "4대 유사암 진단 시 보험료 50%, 5대 골절 진단 시 1년간",
+     "amount": ""
+    },
+    {
+     "name": "가족 할인",
+     "trigger": "자사 여성건강보험 가입자의 배우자·자녀",
+     "amount": "-5%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-06",
+     "summary": "보도 (보험저널 2026.4.6)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "납입면제",
+    "가족할인"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30915",
+   "sample": false
+  },
+  {
+   "id": "nhfire-righttreat",
+   "company": "nhfire",
+   "name": "NH올원더풀 바른치료보험 / 올바른 치료보험 3.5.5",
+   "category": "건강보험(치료비)",
+   "status": "판매중",
+   "launchDate": "2026-03-11",
+   "updatedAt": "2026-03-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "유사암",
+     "trigger": "진단 시 연 1회 한도, 재발·전이 시마다",
+     "amount": ""
+    },
+    {
+     "name": "레켐비 치료비",
+     "trigger": "",
+     "amount": "최대 3,080만원"
+    },
+    {
+     "name": "간병인 사용일당",
+     "trigger": "",
+     "amount": "하루 최대 20만원"
+    },
+    {
+     "name": "통합수술",
+     "trigger": "상해·질병 전신마취 1시간 이상 (GA용 최대 2,000만원)",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-03-11",
+     "summary": "보도 (보험저널 2026.3.11·4.6)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "치료비",
+    "레켐비",
+    "간편"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30503",
+   "sample": false
+  },
+  {
+   "id": "hk-sanggeup",
+   "company": "heungkuk",
+   "name": "상급케어 UP 건강보험",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-04-06",
+   "updatedAt": "2026-04-06",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "상급종합병원 통합치료비",
+     "trigger": "수술·항암방사선·항암약물·중환자실",
+     "amount": "연 7,000만원 한도"
+    },
+    {
+     "name": "플래티넘 건강리셋 월렛",
+     "trigger": "10억원 한도 내 비급여 암수술·항암치료비 반복 보장, 가입 1년 미만 50%",
+     "amount": "10억원 한도"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-06",
+     "summary": "보도 (보험저널 2026.4.6)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "상급종합병원",
+    "비급여",
+    "암"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30915",
+   "sample": false
+  },
+  {
+   "id": "hl-dementiacare",
+   "company": "hanwhalife",
+   "name": "한화생명 치매담은간병플러스보험",
+   "category": "치매·간병보험",
+   "status": "판매중",
+   "launchDate": "2026-04-13",
+   "updatedAt": "2026-04-13",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "15~75세",
+   "period": "110세 만기",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "단계별 치매 진단금",
+     "trigger": "임상치매척도(CDR) 기준, 초기 치매부터",
+     "amount": "최대 5,500만원"
+    },
+    {
+     "name": "표적치매약물허가치료비",
+     "trigger": "증액보험금 적용 시",
+     "amount": "최대 6,500만원"
+    },
+    {
+     "name": "간병인 사용일당",
+     "trigger": "입원",
+     "amount": "최대 365일"
+    },
+    {
+     "name": "환급·전환",
+     "trigger": "60세 10년납 환급률 약 110%, 연금·적립 전환",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-13",
+     "summary": "출시 발표 (보험저널 2026.4.7 (13일 출시), 한경매거진 6.18)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "치매",
+    "간편고지",
+    "간병"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30935",
+   "sample": false
+  },
+  {
+   "id": "hl-valueplus2",
+   "company": "hanwhalife",
+   "name": "밸류플러스보장보험2.0",
+   "category": "보장성(환급형)",
+   "status": "판매중",
+   "launchDate": "2026-04-07",
+   "updatedAt": "2026-04-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "장기요양",
+     "trigger": "재가·시설 급여 보장",
+     "amount": ""
+    },
+    {
+     "name": "사망보험금 체증",
+     "trigger": "시간 경과에 따라 증가",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-07",
+     "summary": "보도 (보험저널 2026.4.7)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "환급",
+    "장기요양"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30935",
+   "sample": false
+  },
+  {
+   "id": "sl-1540",
+   "company": "samsunglife",
+   "name": "삼성 1540 청춘대표 건강보험",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-04-07",
+   "updatedAt": "2026-04-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "청년 보장",
+     "trigger": "생활재해, 스트레스 질환, 치아 치료 중심",
+     "amount": ""
+    },
+    {
+     "name": "3대질병 납입지원 특약",
+     "trigger": "암·뇌혈관·허혈심장 진단 시",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-07",
+     "summary": "보도 (보험저널 2026.4.7)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "청년",
+    "스트레스",
+    "치아"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30935",
+   "sample": false
+  },
+  {
+   "id": "sl-4180",
+   "company": "samsunglife",
+   "name": "삼성 4180 인생대표 건강보험",
+   "category": "건강보험",
+   "status": "판매중",
+   "launchDate": "2026-04-23",
+   "updatedAt": "2026-04-23",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "치매통합치료비 (신규)",
+     "trigger": "알츠하이머 치료제 관련 보장 포함",
+     "amount": ""
+    },
+    {
+     "name": "당뇨→치매 추가 지급",
+     "trigger": "당뇨 진단 이후 치매 발생 시",
+     "amount": ""
+    },
+    {
+     "name": "간편고지",
+     "trigger": "최근 5년 당뇨 이력 없으면 3.10.5.5",
+     "amount": ""
+    },
+    {
+     "name": "가족 할인",
+     "trigger": "월 4만원 이상 함께 가입 시",
+     "amount": "-5%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-23",
+     "summary": "출시 발표 (보험저널 2026.4.7 (23일 출시 예정))"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "중장년",
+    "치매",
+    "당뇨"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30935",
+   "sample": false
+  },
+  {
+   "id": "kblife-golden",
+   "company": "kblife",
+   "name": "KB 골든라이프 딱좋은 간병보험",
+   "category": "간병·치매보험",
+   "status": "판매중",
+   "launchDate": "2026-04-07",
+   "updatedAt": "2026-04-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "30~80세",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "표적치매약물허가치료",
+     "trigger": "레켐비 포함",
+     "amount": "최대 3,200만원"
+    },
+    {
+     "name": "치매 검사",
+     "trigger": "CDR, MRI, CT, PET 검사비",
+     "amount": ""
+    },
+    {
+     "name": "납입면제",
+     "trigger": "장기요양 1~2등급 판정 시",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-07",
+     "summary": "보도 (보험저널 2026.4.7)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "치매",
+    "간병",
+    "레켐비"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30935",
+   "sample": false
+  },
+  {
+   "id": "dbl-health100",
+   "company": "dblife",
+   "name": "건강100 내가고른 통합보험",
+   "category": "건강보험(통합)",
+   "status": "판매중",
+   "launchDate": "2026-04-07",
+   "updatedAt": "2026-04-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "자동 연장",
+     "trigger": "무사고 시 85세 만기에서 100세 만기로",
+     "amount": ""
+    },
+    {
+     "name": "간병인 보장",
+     "trigger": "연간 365일 기준",
+     "amount": ""
+    },
+    {
+     "name": "암 주요치료비 선지급",
+     "trigger": "",
+     "amount": "최대 70%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-07",
+     "summary": "보도 (보험저널 2026.4.7)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "통합",
+    "간병",
+    "자동연장"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30935",
+   "sample": false
+  },
+  {
+   "id": "fubon-smartpick",
+   "company": "fubon",
+   "name": "푸본현대 정기보험 스마트픽",
+   "category": "정기보험",
+   "status": "판매중",
+   "launchDate": "2026-04-07",
+   "updatedAt": "2026-04-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "치매 납입면제 옵션",
+     "trigger": "경도 이상 치매 진단 시",
+     "amount": ""
+    },
+    {
+     "name": "사망특약",
+     "trigger": "암·뇌출혈·급성심근경색증 사망, 재해사망",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-07",
+     "summary": "보도 (보험저널 2026.4.7)"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "정기",
+    "사망보장"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30935",
+   "sample": false
+  },
+  {
+   "id": "chubb-cancerliving",
+   "company": "chubb",
+   "name": "Chubb 간편가입 New 매월받는 암생활비보험",
+   "category": "암보험(생활비)",
+   "status": "판매중",
+   "launchDate": "2026-04-07",
+   "updatedAt": "2026-04-07",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "암 생활비",
+     "trigger": "암 진단 시 일정 기간 매월 생활자금, 유방암·전립선암은 50%",
+     "amount": ""
+    },
+    {
+     "name": "치료 특약",
+     "trigger": "항암방사선·약물, 중입자, 다빈치 로봇수술",
+     "amount": ""
+    },
+    {
+     "name": "간편고지",
+     "trigger": "3.5.5",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-04-07",
+     "summary": "보도 (보험저널 2026.4.7)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "암",
+    "생활비",
+    "간편"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30935",
+   "sample": false
+  },
+  {
+   "id": "mz-10eok",
+   "company": "meritz",
+   "name": "10억주는암정기보험",
+   "category": "암보험(정기)",
+   "status": "판매중",
+   "launchDate": "2026-01-12",
+   "updatedAt": "2026-01-12",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "15~55세",
+   "period": "60세 만기",
+   "payPeriod": "전기납",
+   "coverages": [
+    {
+     "name": "4기 암 진단비",
+     "trigger": "원격전이 포함 4기 암 진단 시",
+     "amount": "최대 10억원"
+    },
+    {
+     "name": "납입면제",
+     "trigger": "암(유사암 제외), 갑상선암·기타피부암은 4기 진단 시",
+     "amount": ""
+    },
+    {
+     "name": "보험료 예시",
+     "trigger": "40세 남성, 60세 만기·전기납",
+     "amount": "월 30,350원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-01-12",
+     "summary": "보도 (보험저널 2026.1.12)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "4기암",
+    "고액",
+    "정기"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=29710",
+   "sample": false
+  },
+  {
+   "id": "kb-godangji",
+   "company": "kb",
+   "name": "고당지 3.10.5 맞춤간편건강보험",
+   "category": "간편(유병자)보험",
+   "status": "판매중",
+   "launchDate": "2026-01-12",
+   "updatedAt": "2026-01-12",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "고당지 할인",
+     "trigger": "고혈압·당뇨·고지혈증이 모두 없으면 담보별 최대 8~13%, 일부만 없으면 2~10%",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-01-12",
+     "summary": "보도 (보험저널 2026.1.12)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "고당지",
+    "간편"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=29710",
+   "sample": false
+  },
+  {
+   "id": "hk-4565",
+   "company": "heungkuk",
+   "name": "The건강한 4565",
+   "category": "건강보험(중장년)",
+   "status": "판매중",
+   "launchDate": "2026-01-12",
+   "updatedAt": "2026-01-12",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "45~65세",
+   "period": "80·90·100세 만기",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "갱신형 선택",
+     "trigger": "비갱신형 외 20·30년 갱신형 담보, 무사고 조건 충족 시 할인",
+     "amount": ""
+    },
+    {
+     "name": "납입면제",
+     "trigger": "암(유사암 제외), 뇌졸중, 허혈성심장질환, 80% 이상 후유장해 등",
+     "amount": ""
+    },
+    {
+     "name": "최저 보험료",
+     "trigger": "",
+     "amount": "2만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-01-12",
+     "summary": "보도 (보험저널 2026.1.12)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "중장년",
+    "갱신형"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=29710",
+   "sample": false
+  },
+  {
+   "id": "dbl-easy3105",
+   "company": "dblife",
+   "name": "초경증 간편 내가고른 건강보험(3·10·5)",
+   "category": "간편(유병자)보험",
+   "status": "판매중",
+   "launchDate": "2026-01-09",
+   "updatedAt": "2026-01-09",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "간편심사",
+     "trigger": "최근 10년 입원 이력만 고지, 수술 이력 무관, 예외질환 916개",
+     "amount": ""
+    },
+    {
+     "name": "특정순환계질환 주요치료특약",
+     "trigger": "36개 질환, 중환자실·혈전용해·혈전제거술 등 항목별 연 1회",
+     "amount": ""
+    },
+    {
+     "name": "통합전이암 진단특약",
+     "trigger": "7개 그룹별 전이암 최초 1회",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-01-09",
+     "summary": "보도 (보험저널 2026.1.9, 4.7 (3.7.5 선택 추가))"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "간편",
+    "순환계",
+    "전이암"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=29692",
+   "sample": false
+  },
+  {
+   "id": "hl-signatureh",
+   "company": "hanwhalife",
+   "name": "시그니처 H통합건강보험",
+   "category": "건강보험(통합)",
+   "status": "판매중",
+   "launchDate": "2026-01-09",
+   "updatedAt": "2026-01-09",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "간편 구조",
+     "trigger": "3.0.5~5.10.5, 무사고 시 표준체 전환, 경미질환 최대 1,600개 즉시 인수",
+     "amount": ""
+    },
+    {
+     "name": "신담보",
+     "trigger": "카티라이프 수술 최대 1,500만원, 인공디스크치환수술 최대 500만원 (20년 갱신)",
+     "amount": ""
+    },
+    {
+     "name": "암주치Ⅱ(항암복합치료)",
+     "trigger": "",
+     "amount": "연 1회 최대 2,000만원"
+    },
+    {
+     "name": "80세 이후 전환",
+     "trigger": "암·소액암·유사암 진단비 전환으로 최대 100세",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-01-09",
+     "summary": "보도 (보험저널 2026.1.9)"
+    }
+   ],
+   "standards": [
+    "std-cancer"
+   ],
+   "tags": [
+    "통합",
+    "간편",
+    "카티라이프"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=29692",
+   "sample": false
+  },
+  {
+   "id": "kblife-levelup",
+   "company": "kblife",
+   "name": "넥스트 레벨업 연금보험",
+   "category": "연금보험",
+   "status": "판매중",
+   "launchDate": "2026-01-09",
+   "updatedAt": "2026-01-09",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "10년·12년납",
+   "coverages": [
+    {
+     "name": "10년 보증",
+     "trigger": "납입 후 10년 시점 넥스트 레벨업 보증금액",
+     "amount": "납입보험료 대비 120%"
+    },
+    {
+     "name": "연금개시 보증",
+     "trigger": "계약자적립액",
+     "amount": "140%까지"
+    },
+    {
+     "name": "종신연금",
+     "trigger": "개시 시점 확정 적립액 기준",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-01-09",
+     "summary": "보도 (보험저널 2026.1.9)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "연금",
+    "보증"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=29692",
+   "sample": false
+  },
+  {
+   "id": "nhlife-stepup700",
+   "company": "nhlife",
+   "name": "스텝업700NH종신보험",
+   "category": "종신보험",
+   "status": "판매중",
+   "launchDate": "2026-01-09",
+   "updatedAt": "2026-01-09",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "남 15~62세, 여 15~67세",
+   "period": "",
+   "payPeriod": "20년납",
+   "coverages": [
+    {
+     "name": "체증",
+     "trigger": "매년 가입금액의 20%씩 최대 30년",
+     "amount": "최대 700%"
+    },
+    {
+     "name": "장기유지보너스",
+     "trigger": "10년 이상 유지 시",
+     "amount": ""
+    },
+    {
+     "name": "전환",
+     "trigger": "7년 후 연금 전환, 피보험자 변경 가능",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-01-09",
+     "summary": "보도 (보험저널 2026.1.9)"
+    }
+   ],
+   "standards": [
+    "std-life"
+   ],
+   "tags": [
+    "종신",
+    "체증"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=29692",
+   "sample": false
+  },
+  {
+   "id": "nhlife-memory",
+   "company": "nhlife",
+   "name": "NH올원더풀기억안심치매보험",
+   "category": "치매보험",
+   "status": "판매중",
+   "launchDate": "2026-03-11",
+   "updatedAt": "2026-03-11",
+   "dateLabel": "보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "치매 간병생활자금",
+     "trigger": "경도 월 10만원(최대 10년), 중등도 월 30만원, 중증 월 60만원 수준",
+     "amount": ""
+    },
+    {
+     "name": "검사·치료",
+     "trigger": "CT·MRI 연 1회 최대 20만원, 급여 치료제 연 1회 최대 20만원",
+     "amount": ""
+    },
+    {
+     "name": "표적치매약물 치료비",
+     "trigger": "",
+     "amount": "최대 4,600만원 수준"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-03-11",
+     "summary": "보도 (보험저널 2026.3.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "치매",
+    "생활자금"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30503",
+   "sample": false
+  },
+  {
+   "id": "linafire-thefit",
+   "company": "linafire",
+   "name": "더핏 나만의종합보험 / 더핏 간편한나만의종합보험",
+   "category": "종합보험",
+   "status": "판매중",
+   "launchDate": "2026-03-11",
+   "updatedAt": "2026-03-11",
+   "dateLabel": "출시 예고 보도",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "치료비 강화",
+     "trigger": "암통합치료 생활비, 통합순환계 주요치료비, 전이암 주요치료비",
+     "amount": ""
+    },
+    {
+     "name": "원격지 치료 지원",
+     "trigger": "원격지 암·심장치료 통원 시 교통·입원 지원",
+     "amount": ""
+    },
+    {
+     "name": "사설구급차",
+     "trigger": "응급의료센터 사설구급차 이송치료",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2026-03-11",
+     "summary": "출시 예고 보도 (보험저널 2026.3.11)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "종합",
+    "무해지",
+    "원격지"
+   ],
+   "source": "https://www.insjournal.co.kr/news/articleView.html?idxno=30503",
+   "sample": false
+  },
+  {
+   "id": "hd-motorcycle",
+   "company": "hyundai",
+   "name": "다이렉트 오토바이운전자보험",
+   "category": "운전자보험(이륜차)",
+   "status": "판매중",
+   "launchDate": "2025-02-13",
+   "updatedAt": "2025-02-13",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "3대 비용",
+     "trigger": "변호사선임비, 형사합의금, 벌금",
+     "amount": ""
+    },
+    {
+     "name": "이륜차 상해·기후성 질환",
+     "trigger": "운전 중 상해와 열사병·동상",
+     "amount": ""
+    },
+    {
+     "name": "자동차보험 결합 할인",
+     "trigger": "현대해상 자동차보험과 함께 가입 시 매월",
+     "amount": "-7%"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2025-02-13",
+     "summary": "출시 발표 (KPI뉴스 2025.2.13, 스마트·스탠다드·프리미엄 3종)"
+    }
+   ],
+   "standards": [
+    "std-auto"
+   ],
+   "tags": [
+    "오토바이",
+    "이륜차",
+    "합의금"
+   ],
+   "source": "https://kpinews.kr/newsView/1065596847217692",
+   "sample": false
+  },
+  {
+   "id": "hd-newcov-2025",
+   "company": "hyundai",
+   "name": "신담보 3종 (굿앤굿어린이종합보험Q 등) — 배타적사용권",
+   "category": "어린이·운전자 담보",
+   "status": "판매중",
+   "launchDate": "2025-11-06",
+   "updatedAt": "2025-11-06",
+   "dateLabel": "배타적사용권 획득",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "고위험 임산부 집중치료실 입원 (굿앤굿어린이종합보험Q)",
+     "trigger": "조기 진통, 산과적 출혈, 38도 이상 고열 등",
+     "amount": "최대 30만원"
+    },
+    {
+     "name": "척추 전방전위증 진단",
+     "trigger": "마이어딩 분류 등급별, 선천성 포함, 최초 1회",
+     "amount": "30만~500만원"
+    },
+    {
+     "name": "관절 주요 치료비 (뉴하이카운전자상해보험)",
+     "trigger": "관절경 검사 시",
+     "amount": "최대 30만원"
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2025-11-06",
+     "summary": "배타적사용권 획득 (스마트투데이 2025.11.6, 각 3개월)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "배타적사용권",
+    "임산부",
+    "척추",
+    "관절"
+   ],
+   "source": "https://www.smarttoday.co.kr/ko-kr/articles/95498",
+   "sample": false
+  },
+  {
+   "id": "mz-civil",
+   "company": "meritz",
+   "name": "민사소송출석비용보장(상고심 제외) 특약",
+   "category": "특약(법률비용)",
+   "status": "판매중",
+   "launchDate": "2025-12-17",
+   "updatedAt": "2025-12-17",
+   "dateLabel": "출시 발표",
+   "version": "",
+   "joinAge": "",
+   "period": "",
+   "payPeriod": "",
+   "coverages": [
+    {
+     "name": "출석비용 보장",
+     "trigger": "소송비용 확정 결정서에 따라 본인이 부담한 출석비용 (업계 최초)",
+     "amount": ""
+    },
+    {
+     "name": "상대방 출석비용",
+     "trigger": "패소해도 상대방 최대 10명",
+     "amount": ""
+    },
+    {
+     "name": "판매 상품",
+     "trigger": "운전자 상해 종합, 우리집보험 M-House, 재물보험 성공메이트, 성공파트너 종합",
+     "amount": ""
+    }
+   ],
+   "exclusions": [],
+   "clauses": [],
+   "history": [
+    {
+     "version": "",
+     "date": "2025-12-17",
+     "summary": "출시 발표 (스마트투데이 2025.12.17, 배타적사용권 3개월)"
+    }
+   ],
+   "standards": [],
+   "tags": [
+    "소송",
+    "법률비용",
+    "배타적사용권"
+   ],
+   "source": "https://www.smarttoday.co.kr/ko-kr/articles/99227",
+   "sample": false
+  }
+ ]
+}

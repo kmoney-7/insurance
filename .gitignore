@@ -1,0 +1,12 @@
+# 서명 키·비밀번호 (절대 커밋 금지 — 따로 백업)
+android/release.jks
+android/keystore.properties
+*.jks
+*.keystore
+
+# 빌드 산출물·백업
+android/build/
+android/res/mipmap-*/
+data/backup/
+*.tmp
+__pycache__/
